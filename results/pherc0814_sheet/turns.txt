@@ -1,0 +1,25 @@
+236432 points of the surface; the normal is taken from the grid on 100% of them, else the direction away from the centre line
+another turn of the same surface lies within 60 voxels toward the core of 48.4% of the points, outward of 45.9%
+distance to it toward the core, voxels (5th/25th/50th/75th/95th percentile): 10.1/16.8/27.5/42.2/55.3; outward: 10.0/16.8/27.5/42.0/55.2
+the surface's own next turn lies 6 to 22 voxels toward the core of 17.6% of the points
+4057 blocks of 128 pixels with data on 90% or more; the sheet's own next turn lies 6 to 22 voxels toward the core beneath 19.3% of them
+  lit at the surface only: 23.0% of the blocks; the sheet's own next turn lies beneath 20.5% of these
+  lit 12 voxels deeper only: 14.0% of the blocks; the sheet's own next turn lies beneath 24.9% of these
+  lit at both: 10.5% of the blocks; the sheet's own next turn lies beneath 34.2% of these
+  lit at neither: 52.6% of the blocks; the sheet's own next turn lies beneath 14.4% of these
+  all blocks lit 12 voxels deeper: 24.4% of the blocks; the sheet's own next turn lies beneath 28.9% of these
+square sq_r2082_c28262: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 0% of its points, within 60 voxels beneath 33%
+square sq_r2162_c29342: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 0% of its points, within 60 voxels beneath 41%
+square sq_r2122_c28822: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 0% of its points, within 60 voxels beneath 32%
+square sq_r1682_c29162: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 0% of its points, within 60 voxels beneath 40%
+square sq_r2048_c28672: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 0% of its points, within 60 voxels beneath 26%
+square sq_r2048_c20480: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 24% of its points, within 60 voxels beneath 99%
+square sq_r2048_c6144: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 6% of its points, within 60 voxels beneath 75%
+square sq_r2048_c13312: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 81% of its points, within 60 voxels beneath 99%
+square sq_r2048_c35840: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 2% of its points, within 60 voxels beneath 19%
+square sq_r1024_c48128: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 0% of its points, within 60 voxels beneath 0%
+square sq_r2048_c5120: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 3% of its points, within 60 voxels beneath 83%
+square sq_r1024_c38912: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 2% of its points, within 60 voxels beneath 30%
+square sq_r3072_c32768: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 0% of its points, within 60 voxels beneath 3%
+square sq_r1024_c22528: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 62% of its points, within 60 voxels beneath 90%
+square sq_r1024_c9216: the sheet's own next turn lies 6 to 22 voxels toward the core beneath 63% of its points, within 60 voxels beneath 91%

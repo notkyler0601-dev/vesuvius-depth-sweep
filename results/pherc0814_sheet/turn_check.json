@@ -1,0 +1,66 @@
+{
+ "offset": -12.0,
+ "step": 20,
+ "window": 48,
+ "tol": 3.0,
+ "shift": 400,
+ "points_read": 236234,
+ "points_published": 236234,
+ "grid_normal_points_outward_share": 0.9883674661564381,
+ "points_with_another_turn_within_40": 138436,
+ "points_matched": 17096,
+ "grid_steps_from_the_nearest_point_p95": [
+  0.4778979398669221,
+  0.48092872593704233
+ ],
+ "r1": 0.8421432621682059,
+ "n_r1": 13676,
+ "control_same_place": 0.11969743145867252,
+ "n_same_place": 13676,
+ "control_surface_read": 0.07091794756536217,
+ "n_surface_read": 13676,
+ "control_shift_plus": 0.18067433925646684,
+ "n_shift_plus": 9493,
+ "control_shift_minus": 0.12312458357240114,
+ "n_shift_minus": 9829,
+ "ours_at_depth_against_ours_at_surface_one_turn_on": 0.8256205677347411,
+ "n_ours": 13676,
+ "r1_by_distance": [
+  {
+   "from_voxels": -3,
+   "to_voxels": -2,
+   "r1": 0.8707150405907311,
+   "points": 1091
+  },
+  {
+   "from_voxels": -2,
+   "to_voxels": -1,
+   "r1": 0.8699684870452075,
+   "points": 1638
+  },
+  {
+   "from_voxels": -1,
+   "to_voxels": 0,
+   "r1": 0.8876201459823049,
+   "points": 2162
+  },
+  {
+   "from_voxels": 0,
+   "to_voxels": 1,
+   "r1": 0.8352382986199179,
+   "points": 2820
+  },
+  {
+   "from_voxels": 1,
+   "to_voxels": 2,
+   "r1": 0.8301854842948434,
+   "points": 3086
+  },
+  {
+   "from_voxels": 2,
+   "to_voxels": 3,
+   "r1": 0.805947833352707,
+   "points": 2879
+  }
+ ]
+}

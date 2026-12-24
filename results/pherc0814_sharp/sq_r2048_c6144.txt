@@ -1,0 +1,12 @@
+sq_r2048_c6144: sharp model lit on 13.5% (own layer), 9.7% (next layer toward the core), 21.7% (either)
+  9 um map by centre, correlation with the sharp own layer: -16:-0.02  -12:+0.13  -8:+0.38  -4:+0.56  +0:+0.58   published: +0.56
+  9 um map by centre, correlation with the sharp next layer: -16:+0.43  -12:+0.47  -8:+0.35  -4:+0.14  +0:+0.01   published: +0.02
+  control, order fwd, correlation with the sharp own layer: -16:-0.01  -12:-0.02  -8:-0.02  -4:+0.03  +0:+0.03
+  control, order fwd, correlation with the sharp next layer: -16:+0.21  -12:+0.16  -8:+0.19  -4:+0.20  +0:+0.17
+  blocks of 128 pixels with data on 90% or more: 70; the sharp scan lights (a tenth or more of the block) 34 in the own layer, 23 in the next, 13 in both
+    9 um map, order rev, centre -12: lights 32 blocks; of these the sharp scan lights 16 in the own layer, 22 in the next
+    9 um map, order rev, centre +0: lights 40 blocks; of these the sharp scan lights 25 in the own layer, 13 in the next
+    9 um map, order fwd, centre -12: lights 30 blocks; of these the sharp scan lights 13 in the own layer, 14 in the next
+    9 um map, order fwd, centre +0: lights 5 blocks; of these the sharp scan lights 1 in the own layer, 3 in the next
+  correlation with the sharp picture S (either layer): published +0.42  centre -16 +0.25  centre -12 +0.38  centre -8 +0.48  centre -4 +0.50  centre +0 +0.44  composite +0.54  sheet region +0.49  sheet pixmax +0.55
+  AUC against the sharp ink (22% of the square): published 0.739  centre -16 0.637  centre -12 0.694  centre -8 0.778  centre -4 0.793  centre +0 0.740  composite 0.832  sheet region 0.785  sheet pixmax 0.837

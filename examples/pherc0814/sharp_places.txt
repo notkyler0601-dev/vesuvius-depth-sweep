@@ -1,0 +1,20 @@
+# Squares of sheet 20250926051122 that were read on the 2.399 um scan (examples/pherc0814/sharp_check.sh).
+# The four known squares were read first (the sharp read can be checked there). The list is in the order of the
+# README's tables: the known region, then the squares that count as a test.
+# README.md, section 2, says how each was chosen and which of them count as a test.
+# id               row0  col0   how it was chosen
+sq_r2082_c28262    2082  28262  known ink (a square of section 1)
+sq_r2162_c29342    2162  29342  known ink (a square of section 1)
+sq_r2122_c28822    2122  28822  known ink (a square of section 1)
+sq_r1682_c29162    1682  29162  known ink (a square of section 1)
+sq_r2048_c28672    2048  28672  left out by the rule; lies inside the known squares
+sq_r2048_c20480    2048  20480  by eye, before any rule
+sq_r2048_c6144     2048   6144  largest gain
+sq_r2048_c13312    2048  13312  largest gain
+sq_r2048_c35840    2048  35840  left for the random draw
+sq_r1024_c48128    1024  48128  left for the random draw
+sq_r2048_c5120     2048   5120  left out by the rule (a neighbour of the first by gain)
+sq_r1024_c38912    1024  38912  at random, surface on 50 to 90%
+sq_r3072_c32768    3072  32768  at random, surface on 50 to 90%
+sq_r1024_c22528    1024  22528  at random, surface on 50 to 90%
+sq_r1024_c9216     1024   9216  at random, surface on 50 to 90%

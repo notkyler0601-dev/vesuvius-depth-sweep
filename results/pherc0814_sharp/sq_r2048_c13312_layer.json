@@ -1,0 +1,32 @@
+{
+ "stack": "out/pherc0814_sharp/sq_r2048_c13312/deep",
+ "layers": 176,
+ "zero": 128,
+ "blocks": 1173,
+ "own_found": 1162,
+ "next_found": 1037,
+ "own_middle": [
+  -7.0,
+  5.0,
+  14.5
+ ],
+ "own_stack": true,
+ "own_outside_share": 0.0609,
+ "own_offset_on_piece": [
+  -7.5,
+  4.4,
+  14.6
+ ],
+ "next_middle": [
+  -55.0,
+  -40.5,
+  -31.0
+ ],
+ "next_stack": true,
+ "next_outside_share": 0.0,
+ "next_offset_on_piece": [
+  -56.8,
+  -41.8,
+  -30.3
+ ]
+}

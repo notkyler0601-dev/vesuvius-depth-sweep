@@ -1,0 +1,9 @@
+pixels valid in every setting: 93.9% of 410 x 1157; INK 6.7 mm2, BARE 11.7 mm2 (of it within 1.5 mm of INK: 10.6 mm2); order fwd
+setting                             grey vs publ.  simple   near  Reader V3: AUC INK lit BARE lit  INK@1%  Argus V3: AUC INK lit BARE lit
+db1000_us_coeff4             101.4+-33.6   +1.000   0.677  0.676           0.566   0.102    0.080   0.000          0.499   0.222    0.200   (peak place | smooth 12; near: peak place | smooth 12)
+published                    101.4+-33.5   +1.000   0.678  0.676           0.565   0.100    0.081   0.000          0.498   0.222    0.201   (peak place | smooth 12; near: peak place | smooth 12)
+db0_us_coeff4                122.9+-119.7   +0.634   0.649  0.641           0.342   0.000    0.002   0.000          0.314   0.000    0.017   (layer +7 | smooth 12; near: layer +7 | smooth 12)
+db0_us_coeff4_m              101.4+-33.5   +0.709   0.755  0.750           0.421   0.001    0.058   0.000          0.451   0.142    0.197   (peak place | smooth 12; near: peak place | smooth 12)
+against the reference (db1000_us_coeff4):
+  db0_us_coeff4              simple -0.029, near -0.035; Reader V3 AUC -0.224, INK lit -10.2 points (BARE lit 0.2%)
+  db0_us_coeff4_m            simple +0.077, near +0.073; Reader V3 AUC -0.146, INK lit -10.1 points (BARE lit 5.8%)   <- WINS by the mark

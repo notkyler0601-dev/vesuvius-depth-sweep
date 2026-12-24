@@ -1,0 +1,21 @@
+# Legend, added for the public copy.  Columns: picture number on the sheets, the reader's score (0 to 10), the picture's
+# class in the answer key, and our id for it.  PHerc0211/...: the known letters that set the line.
+# PHerc0814/k47/<id>/in12: the hidden controls, the four known squares of PHerc0814 (examples/pherc0814/squares.tsv,
+# under the ids they had in our cutting) read 12 voxels toward the core; they carry the class "test" in the key so
+# that nothing sets them apart from the pictures under test.  "batch p47" is our name for this batch.
+batch p47, Reader V3, one reader: 82 pictures scored; known [10, 10, 9, 8, 7, 5, 4]; line for 'of interest' 6 (lowest known score, at least 6)
+   39  10  known  PHerc0211/on1/a7899/t1/fwd
+   48  10  known  PHerc0211/on1/a7899/t5/fwd
+   11   9  known  PHerc0211/near1/c03574/t1/fwd
+    1   8  known  PHerc0211/near1/d03342/t1/fwd
+   81   7  known  PHerc0211/on1/a7899/t2/fwd
+    7   5  known  PHerc0211/near1/e03463/t1/fwd
+   16   5  test   PHerc0814/k47/kt_r04455c05555/in12
+   36   5  test   PHerc0814/k47/ks_r04455c03355/in12
+   44   4  known  PHerc0211/near1/c03535/t1/fwd
+   38   3  test   PHerc0814/k47/ks_r04455c07755/in12
+   56   2  test   PHerc0814/k47/kt_r02255c06655/in12
+PHerc0800 toward the core, -12 rev: 31 pictures, scores [2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+PHerc0800 outward, +12 fwd: 31 pictures, scores [3, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+PHerc0800 added (toward the core, fwd): 9 pictures, scores [2, 2, 2, 1, 1, 1, 1, 1, 1]
+hidden controls, PHerc0814 known squares at -12 rev: 4 pictures, scores [5, 5, 3, 2]

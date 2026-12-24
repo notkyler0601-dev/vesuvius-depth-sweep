@@ -1,0 +1,41 @@
+square	picture	lit	auc_against_known_ink	correlation_with_this_tool_reader-v3_offset_0_rev
+sq_r2082_c28262	organisers, published reader-v3	0.0170	0.5705	0.812
+sq_r2082_c28262	organisers, published reader-v4	0.0086	0.5629	0.585
+sq_r2082_c28262	organisers, published argus-v3	0.0481	0.5366	0.742
+sq_r2082_c28262	organisers, published ink9um	0.0331	0.5853	0.209
+sq_r2082_c28262	this tool, reader-v3, offset +0, rev	0.0088	0.5783	
+sq_r2082_c28262	this tool, reader-v3, offset -12, rev	0.2213	0.8821	
+sq_r2082_c28262	this tool, reader-v3, offset -16, rev	0.2397	0.8940	
+sq_r2082_c28262	this tool, prize0211, offset +0, rev	0.0805	0.5331	
+sq_r2082_c28262	this tool, prize0211, offset -12, rev	0.3940	0.8753	
+sq_r2082_c28262	this tool, prize0211, offset -16, rev	0.3842	0.8769	
+sq_r2162_c29342	organisers, published reader-v3	0.0433	0.5442	0.807
+sq_r2162_c29342	organisers, published reader-v4	0.0316	0.5212	0.726
+sq_r2162_c29342	organisers, published argus-v3	0.0821	0.5226	0.753
+sq_r2162_c29342	organisers, published ink9um	0.0183	0.5062	0.447
+sq_r2162_c29342	this tool, reader-v3, offset +0, rev	0.0416	0.5330	
+sq_r2162_c29342	this tool, reader-v3, offset -12, rev	0.1118	0.7794	
+sq_r2162_c29342	this tool, reader-v3, offset -16, rev	0.1229	0.7515	
+sq_r2162_c29342	this tool, prize0211, offset +0, rev	0.0878	0.5034	
+sq_r2162_c29342	this tool, prize0211, offset -12, rev	0.2684	0.8164	
+sq_r2162_c29342	this tool, prize0211, offset -16, rev	0.2573	0.7799	
+sq_r2122_c28822	organisers, published reader-v3	0.0422	0.5368	0.774
+sq_r2122_c28822	organisers, published reader-v4	0.0260	0.5425	0.627
+sq_r2122_c28822	organisers, published argus-v3	0.1061	0.5213	0.711
+sq_r2122_c28822	organisers, published ink9um	0.0203	0.5690	0.336
+sq_r2122_c28822	this tool, reader-v3, offset +0, rev	0.0386	0.5132	
+sq_r2122_c28822	this tool, reader-v3, offset -12, rev	0.1666	0.8481	
+sq_r2122_c28822	this tool, reader-v3, offset -16, rev	0.1650	0.8307	
+sq_r2122_c28822	this tool, prize0211, offset +0, rev	0.1025	0.4496	
+sq_r2122_c28822	this tool, prize0211, offset -12, rev	0.3323	0.8638	
+sq_r2122_c28822	this tool, prize0211, offset -16, rev	0.2921	0.8297	
+sq_r1682_c29162	organisers, published reader-v3	0.0607	0.5194	0.823
+sq_r1682_c29162	organisers, published reader-v4	0.0454	0.4976	0.729
+sq_r1682_c29162	organisers, published argus-v3	0.1202	0.5243	0.779
+sq_r1682_c29162	organisers, published ink9um	0.0307	0.5078	0.399
+sq_r1682_c29162	this tool, reader-v3, offset +0, rev	0.0608	0.5272	
+sq_r1682_c29162	this tool, reader-v3, offset -12, rev	0.1117	0.8406	
+sq_r1682_c29162	this tool, reader-v3, offset -16, rev	0.1032	0.7862	
+sq_r1682_c29162	this tool, prize0211, offset +0, rev	0.1144	0.4462	
+sq_r1682_c29162	this tool, prize0211, offset -12, rev	0.2517	0.8456	
+sq_r1682_c29162	this tool, prize0211, offset -16, rev	0.2116	0.8294	

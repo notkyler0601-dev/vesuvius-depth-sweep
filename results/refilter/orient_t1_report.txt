@@ -1,0 +1,19 @@
+pixels valid in every setting: 71.9% of 451 x 1157; INK 9.0 mm2, BARE 4.1 mm2 (of it within 1.5 mm of INK: 3.6 mm2); order rev
+setting                             grey vs publ.  simple   near  Reader V3: AUC INK lit BARE lit  INK@1%  Argus V3: AUC INK lit BARE lit
+or_I                          88.6+-39.2   +1.000   0.732  0.720           0.998   0.171    0.000   0.960          0.999   0.807    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+published                     88.6+-39.2   +1.000   0.732  0.720           0.998   0.171    0.000   0.960          0.999   0.807    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+or_M                          88.6+-39.2   +1.000   0.732  0.720           0.999   0.341    0.000   0.954          1.000   0.883    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+or_F                          88.6+-39.2   +1.000   0.732  0.720           0.999   0.160    0.000   0.966          0.999   0.750    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+or_R                          88.6+-39.2   +1.000   0.732  0.720           0.998   0.217    0.000   0.952          0.998   0.751    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+or_Q                          88.6+-39.2   +1.000   0.732  0.720           0.996   0.217    0.000   0.947          0.999   0.729    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+or_P                          88.6+-39.2   +1.000   0.732  0.720           0.991   0.167    0.000   0.834          0.997   0.740    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+or_T                          88.6+-39.2   +1.000   0.732  0.720           0.997   0.243    0.000   0.957          0.999   0.776    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+or_A                          88.6+-39.2   +1.000   0.732  0.720           0.991   0.156    0.000   0.681          0.997   0.732    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+against the reference (or_I):
+  or_M                       simple +0.000, near +0.000; Reader V3 AUC +0.000, INK lit +17.0 points (BARE lit 0.0%)   <- WINS by the mark
+  or_F                       simple +0.000, near +0.000; Reader V3 AUC +0.000, INK lit -1.1 points (BARE lit 0.0%)
+  or_R                       simple +0.000, near +0.000; Reader V3 AUC -0.000, INK lit +4.6 points (BARE lit 0.0%)
+  or_Q                       simple +0.000, near +0.000; Reader V3 AUC -0.003, INK lit +4.5 points (BARE lit 0.0%)
+  or_P                       simple +0.000, near +0.000; Reader V3 AUC -0.007, INK lit -0.4 points (BARE lit 0.0%)
+  or_T                       simple +0.000, near +0.000; Reader V3 AUC -0.001, INK lit +7.1 points (BARE lit 0.0%)
+  or_A                       simple +0.000, near +0.000; Reader V3 AUC -0.008, INK lit -1.5 points (BARE lit 0.0%)

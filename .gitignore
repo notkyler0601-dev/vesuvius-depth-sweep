@@ -1,0 +1,11 @@
+# everything that is downloaded or computed stays out of the repository
+/data/
+/out/
+/other/
+/models/
+/vendor/
+/.venv/
+/.venv-ink/
+__pycache__/
+*.pyc
+.DS_Store

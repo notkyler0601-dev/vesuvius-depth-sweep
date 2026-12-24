@@ -1,0 +1,13 @@
+the grid's own normal points away from the centre line at 98.8% of the points, so an offset of -12 is toward the core there
+236234 points of the surface that was read; another turn within 40 voxels of q at 138436; its surface within 3 voxels of q, and the place within one grid step of a grid point, at 17096 (7.2% of the points)
+r1, our picture at -12 round p against the published picture round p': +0.842 over 13676 points
+(a) the published picture round p itself: +0.120 (13676 points)
+(b) our picture at the surface round p against the published picture round p': +0.071 (13676)
+(c) the published picture round p' moved 400 columns: +0.181 (9493) and +0.123 (9829) the other way
+also: our picture at -12 round p against our own picture at the surface round p': +0.826 (13676)
+  q -3 to -2 voxels from the other turn's surface, along its normal: r1 +0.871 (1091 points)
+  q -2 to -1 voxels from the other turn's surface, along its normal: r1 +0.870 (1638 points)
+  q -1 to +0 voxels from the other turn's surface, along its normal: r1 +0.888 (2162 points)
+  q +0 to +1 voxels from the other turn's surface, along its normal: r1 +0.835 (2820 points)
+  q +1 to +2 voxels from the other turn's surface, along its normal: r1 +0.830 (3086 points)
+  q +2 to +3 voxels from the other turn's surface, along its normal: r1 +0.806 (2879 points)

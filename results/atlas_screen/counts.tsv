@@ -1,0 +1,18 @@
+scroll	patches	facing_certain	in_right	in_wrong	out_right	out_wrong	can_fit_pair	cannot_fit_pair
+PHerc0826	618	423	25	47	27	47	104	109
+PHerc0125	1038	884	28	52	38	48	92	103
+PHerc1203	812	803	35	66	62	74	111	129
+PHerc0813	580	525	33	45	40	41	81	90
+PHerc0800	1997	1940	151	249	127	212	371	384
+PHerc1545	685						64	77
+PHerc0191	68						5	6
+PHerc0257	44						9	5
+PHerc1218	739						66	57
+PHerc0175A	1323						162	186
+PHerc0175B	101						7	10
+PHerc0483A	75						4	5
+PHerc0483B	27						2	3
+PHerc0490A	9						0	0
+PHerc0490B	38						1	0
+PHerc0268	22						3	3
+all	8176						1082	1167

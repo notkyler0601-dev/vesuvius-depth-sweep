@@ -1,0 +1,23 @@
+pixels valid in every setting: 71.9% of 451 x 1157; INK 9.0 mm2, BARE 4.1 mm2 (of it within 1.5 mm of INK: 3.6 mm2); order rev
+setting                             grey vs publ.  simple   near  Reader V3: AUC INK lit BARE lit  INK@1%  Argus V3: AUC INK lit BARE lit
+or_I                          88.6+-39.2   +1.000   0.732  0.720           0.998   0.171    0.000   0.960          0.999   0.807    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+published                     88.6+-39.2   +1.000   0.732  0.720           0.998   0.171    0.000   0.960          0.999   0.807    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+sh_S64x64                     88.6+-39.2   +1.000   0.732  0.720           0.995   0.098    0.000   0.892          0.998   0.684    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+sh_S128x96                    88.6+-39.2   +1.000   0.732  0.720           0.995   0.122    0.000   0.888          0.998   0.723    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+sh_S96x160                    88.6+-39.2   +1.000   0.732  0.720           0.996   0.160    0.000   0.938          0.999   0.741    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+or_M                          88.6+-39.2   +1.000   0.732  0.720           0.999   0.341    0.000   0.954          1.000   0.883    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+or_F                          88.6+-39.2   +1.000   0.732  0.720           0.999   0.160    0.000   0.966          0.999   0.750    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+or_R                          88.6+-39.2   +1.000   0.732  0.720           0.998   0.217    0.000   0.952          0.998   0.751    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+mean_shift4                   88.6+-39.2   +1.000   0.732  0.720           0.997   0.135    0.000   0.931          0.999   0.743    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+mean_flip4                    88.6+-39.2   +1.000   0.732  0.720           0.999   0.215    0.000   0.977          1.000   0.805    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+mean_turn8                    88.6+-39.2   +1.000   0.732  0.720           0.999   0.186    0.000   0.957          0.999   0.778    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+against the reference (or_I):
+  sh_S64x64                  simple +0.000, near +0.000; Reader V3 AUC -0.004, INK lit -7.4 points (BARE lit 0.0%)
+  sh_S128x96                 simple +0.000, near +0.000; Reader V3 AUC -0.004, INK lit -4.9 points (BARE lit 0.0%)
+  sh_S96x160                 simple +0.000, near +0.000; Reader V3 AUC -0.002, INK lit -1.1 points (BARE lit 0.0%)
+  or_M                       simple +0.000, near +0.000; Reader V3 AUC +0.000, INK lit +17.0 points (BARE lit 0.0%)   <- WINS by the mark
+  or_F                       simple +0.000, near +0.000; Reader V3 AUC +0.000, INK lit -1.1 points (BARE lit 0.0%)
+  or_R                       simple +0.000, near +0.000; Reader V3 AUC -0.000, INK lit +4.6 points (BARE lit 0.0%)
+  mean_shift4                simple +0.000, near +0.000; Reader V3 AUC -0.002, INK lit -3.6 points (BARE lit 0.0%)
+  mean_flip4                 simple +0.000, near +0.000; Reader V3 AUC +0.001, INK lit +4.4 points (BARE lit 0.0%)
+  mean_turn8                 simple +0.000, near +0.000; Reader V3 AUC +0.000, INK lit +1.5 points (BARE lit 0.0%)

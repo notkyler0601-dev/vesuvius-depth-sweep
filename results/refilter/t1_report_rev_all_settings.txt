@@ -1,0 +1,29 @@
+pixels valid in every setting: 71.9% of 451 x 1157; INK 9.0 mm2, BARE 4.1 mm2 (of it within 1.5 mm of INK: 3.6 mm2); order rev
+setting                             grey vs publ.  simple   near  Reader V3: AUC INK lit BARE lit  INK@1%  Argus V3: AUC INK lit BARE lit
+db1000_us_coeff4              88.6+-39.2   +1.000   0.733  0.721           0.998   0.173    0.000   0.959          0.999   0.813    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+published                     88.6+-39.2   +1.000   0.732  0.720           0.998   0.171    0.000   0.960          0.999   0.807    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+db0_us_coeff4                114.0+-118.5   +0.633   0.656  0.655             -       -        -       -              -       -        -     (layer +8 | smooth 12; near: sheet width | smooth 12)
+db1000_us_coeff0              88.3+-21.9   +0.915   0.691  0.672           0.985   0.516    0.000   0.812          0.996   0.911    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+db125_us_coeff4              101.8+-100.9   +0.883   0.692  0.683           0.965   0.068    0.000   0.818          0.985   0.289    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+db250_us_coeff4               95.9+-86.9   +0.942   0.749  0.745           0.992   0.118    0.000   0.942          0.993   0.498    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+db500_us_coeff4               90.1+-64.1   +0.986   0.740  0.734           0.998   0.177    0.000   0.959          1.000   0.789    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+db60_us_coeff4               106.0+-108.7   +0.820   0.676  0.665           0.911   0.049    0.000   0.532          0.951   0.117    0.000   (layer +2 | smooth 12; near: layer +2 | smooth 12)
+db0_us_coeff4_m               88.7+-39.0   +0.715   0.793  0.801           0.978   0.116    0.000   0.659          0.989   0.626    0.002   (peak value | smooth 12; near: peak value | smooth 12)
+db1000_us_coeff0_m            88.6+-39.3   +0.915   0.692  0.673           0.985   0.311    0.000   0.763          0.996   0.796    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+db125_us_coeff4_m             88.6+-39.2   +0.918   0.767  0.775           0.999   0.186    0.000   0.973          0.999   0.764    0.000   (peak value | smooth 12; near: peak value | smooth 12)
+db250_us_coeff4_m             88.6+-39.2   +0.958   0.748  0.755           0.999   0.209    0.000   0.980          1.000   0.796    0.000   (peak value | smooth 12; near: peak value | smooth 12)
+db500_us_coeff4_m             88.6+-39.2   +0.988   0.736  0.730           0.999   0.196    0.000   0.977          1.000   0.811    0.000   (peak place | smooth 12; near: peak place | smooth 12)
+db60_us_coeff4_m              88.6+-39.1   +0.871   0.778  0.786           0.998   0.157    0.000   0.959          0.998   0.722    0.000   (peak value | smooth 12; near: peak value | smooth 12)
+against the reference (db1000_us_coeff4):
+  db0_us_coeff4              simple -0.077, near -0.065
+  db1000_us_coeff0           simple -0.042, near -0.049; Reader V3 AUC -0.013, INK lit +34.2 points (BARE lit 0.0%)
+  db125_us_coeff4            simple -0.041, near -0.038; Reader V3 AUC -0.033, INK lit -10.5 points (BARE lit 0.0%)
+  db250_us_coeff4            simple +0.016, near +0.024; Reader V3 AUC -0.006, INK lit -5.5 points (BARE lit 0.0%)
+  db500_us_coeff4            simple +0.007, near +0.013; Reader V3 AUC -0.000, INK lit +0.3 points (BARE lit 0.0%)
+  db60_us_coeff4             simple -0.057, near -0.056; Reader V3 AUC -0.087, INK lit -12.4 points (BARE lit 0.0%)
+  db0_us_coeff4_m            simple +0.060, near +0.080; Reader V3 AUC -0.020, INK lit -5.7 points (BARE lit 0.0%)   <- WINS by the mark
+  db1000_us_coeff0_m         simple -0.041, near -0.048; Reader V3 AUC -0.013, INK lit +13.7 points (BARE lit 0.0%)
+  db125_us_coeff4_m          simple +0.034, near +0.054; Reader V3 AUC +0.000, INK lit +1.3 points (BARE lit 0.0%)
+  db250_us_coeff4_m          simple +0.015, near +0.034; Reader V3 AUC +0.001, INK lit +3.5 points (BARE lit 0.0%)
+  db500_us_coeff4_m          simple +0.004, near +0.009; Reader V3 AUC +0.001, INK lit +2.3 points (BARE lit 0.0%)
+  db60_us_coeff4_m           simple +0.045, near +0.065; Reader V3 AUC -0.001, INK lit -1.7 points (BARE lit 0.0%)

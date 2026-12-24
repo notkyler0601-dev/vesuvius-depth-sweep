@@ -1,0 +1,9 @@
+grid 270 x 2589 points, one every 20 pixels; 33.8% of the points exist; cells with all four points: 222836
+published picture 5400 x 51780: 60.8% of its pixels are not zero; cells with data: 424855; with data and surface: 222836; with data and no surface: 202019; with surface and no data: 0
+  cells with surface: mean value 90.9, 13.85% of their pixels lit (above 127); cells lit on 10% or more: 39502 (17.73%)
+  cells with data and no surface: mean value 58.1, 0.50% of their pixels lit (above 127); cells lit on 10% or more: 2159 (1.07%)
+  no surface, 0 to 40 pixels from the nearest surface: 43922 cells, 0.78% of their pixels lit
+  no surface, 40 to 100 pixels from the nearest surface: 54655 cells, 0.00% of their pixels lit
+  no surface, 100 to 200 pixels from the nearest surface: 56325 cells, 0.01% of their pixels lit
+  no surface, 200 to 400 pixels from the nearest surface: 45992 cells, 1.08% of their pixels lit
+  no surface, 400 to any pixels from the nearest surface: 1125 cells, 13.69% of their pixels lit

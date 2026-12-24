@@ -1,0 +1,16 @@
+161 squares laid down; data on 31.5% of the grid; centre 0 lit on 12.1% of it, the published picture on 13.8%
+layers, order rev: of 4057 blocks of 128 pixels with data on 90% or more, lit on 10% or more at the surface only: 23.0%; only 12 voxels deeper: 14.0%; both: 10.5%; neither: 52.6%
+layers, order fwd (the other layer order, a control): of 4057 blocks of 128 pixels with data on 90% or more, lit on 10% or more at the surface only: 10.6%; only 12 voxels deeper: 11.6%; both: 5.0%; neither: 72.7%
+region: composite lit on 14.8% of the data; pixels by centre: -16:16% -12:13% -8:5% -4:13% +0:52%
+region, against the published picture: on the 6 squares with data on 90% or more where that picture is lit on 15% or more, the composite correlates with it at +0.79 at the median (centre 0: +0.92)
+region, kept: on the same 6 squares the composite keeps 70% of the published picture's lit pixels at the median, 59% at the least (centre 0: 78%, 74%)
+region, where the published picture is nearly empty: 1 squares with data on 90% or more where it is lit on under 8%; in 1 of them the composite is lit on 10% or more, mostly from below the surface and at least twice as much as in the other layer order: r2048c28672
+pixmax: composite lit on 23.8% of the data; pixels by centre: -16:26% -12:15% -8:13% -4:16% +0:30%
+pixmax, against the published picture: on the 6 squares with data on 90% or more where that picture is lit on 15% or more, the composite correlates with it at +0.70 at the median (centre 0: +0.92)
+pixmax, kept: on the same 6 squares the composite keeps 87% of the published picture's lit pixels at the median, 81% at the least (centre 0: 78%, 74%)
+pixmax, where the published picture is nearly empty: 1 squares with data on 90% or more where it is lit on under 8%; in 1 of them the composite is lit on 10% or more, mostly from below the surface and at least twice as much as in the other layer order: r2048c28672
+AUC against the known ink on the known squares, every picture cut at the square's corner:
+  sq_r2082_c28262: published 0.571  centre 0 0.556  centre -12 0.896  region 0.902  pixmax 0.889
+  sq_r2162_c29342: published 0.544  centre 0 0.544  centre -12 0.802  region 0.775  pixmax 0.768
+  sq_r2122_c28822: published 0.537  centre 0 0.523  centre -12 0.876  region 0.844  pixmax 0.842
+  sq_r1682_c29162: published 0.519  centre 0 0.529  centre -12 0.829  region 0.799  pixmax 0.749

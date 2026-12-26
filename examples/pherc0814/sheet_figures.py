@@ -1,4 +1,4 @@
-"""Figures of the whole-sheet read (README.md, section 2), from what tools/sheet_compose.py wrote.
+"""Figures of the whole-sheet read (docs/REPORT.md, section 2), from what tools/sheet_compose.py wrote.
 
   sheet_figures.py <out prefix of sheet_compose.py> <published picture, tif> <figure dir> [deeper=-12] [halves=2]
                    [crops=known:1500,28000,2000,2800;checked:1500,19700,2000,2800]

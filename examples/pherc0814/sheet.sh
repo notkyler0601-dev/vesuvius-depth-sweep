@@ -1,5 +1,5 @@
 #!/bin/bash
-# The whole traced sheet 20250926051122 of PHerc0814 read at five depths (README.md, section 2).
+# The whole traced sheet 20250926051122 of PHerc0814 read at five depths (docs/REPORT.md, section 2).
 #
 #   bash examples/pherc0814/sheet.sh [first column] [last column]      (default: the whole sheet, columns 0 to 50623)
 #

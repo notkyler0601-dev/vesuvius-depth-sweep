@@ -3,8 +3,8 @@
 An ink model's picture of bare papyrus is never empty: fog, blobs, bright bands along fibres and tears. Someone who
 knows which square came from which scroll will see letters where they hope for them. Every "writing found" or
 "no writing found" about a scroll that has not been read (the screen of `docs/ATLAS_SCREEN.md` and the sweep of
-PHerc0800) was therefore decided by a reader who did not know what the pictures were. The README's findings on
-PHerc0814 are numbers (AUC and correlation against known ink and against a sharper scan), not readings.
+PHerc0800) was therefore decided by a reader who did not know what the pictures were. The findings on
+PHerc0814 (`docs/REPORT.md`) are numbers (AUC and correlation against known ink and against a sharper scan), not readings.
 
 ## The recipe
 
@@ -37,7 +37,7 @@ Marks and expectations were fixed before each result existed; a rule added after
 | the organisers' six pieces of PHerc0800, depth sweep | 71 pictures | 3 | 4 to 10 | Reader V3 at -12: 5, 5, 3, 2 |
 
 Both times the mark for the controls (two of four at the line in every model used) was missed. The known ink of
-PHerc0814 is there in the maps: they agree with it at an AUC of 0.75 to 0.89 (README). But what the 9.362 um scan
+PHerc0814 is there in the maps: they agree with it at an AUC of 0.75 to 0.89 (`docs/REPORT.md`). But what the 9.362 um scan
 gives is strokes in the right places, "bright, angular, letter-sized strokes, but blocky and not in clear lines" in
 one reader's words, and a reader asked for handwriting passes over half of it.
 

@@ -60,6 +60,7 @@ from scipy.fft import dctn, idctn
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)                       # our own tools folder (the -I flag leaves it out)
+from scan_cache import claim_cache  # noqa: E402
 import sheet_fullres  # noqa: E402  (chunk download + cache: load_chunk, CH; nothing in it runs on import)
 
 VOXEL_UM = 8.64                                 # full-resolution voxel
@@ -265,7 +266,7 @@ class Box:
         say(f"   chunks needed {len(need)}, already in the cache {len(need) - len(missing)}, to download {len(missing)} ({gb:.2f} GB)")
         if gb > max_gb:
             raise SystemExit(f"window_render.py: {gb:.2f} GB of chunks would have to be downloaded, over the limit max_gb={max_gb:g}; nothing was downloaded.")
-        os.makedirs(cache, exist_ok=True)
+        claim_cache(cache, sheet_fullres.VOL)
         t0, done = time.time(), 0
         with ThreadPoolExecutor(threads) as ex:
             for fut in as_completed([ex.submit(sheet_fullres.load_chunk, c, cache) for c in need]):
@@ -280,6 +281,8 @@ class Box:
                 self.a[tuple(slice(s[j] - self.lo[j], e[j] - self.lo[j]) for j in range(3))] = a[tuple(slice(s[j] - lo[j], e[j] - lo[j]) for j in range(3))]
                 if done % 100 == 0:
                     say(f"   {done}/{len(need)} chunks ({time.time() - t0:.0f}s)")
+        if self.absent:
+            say(f"   {self.absent} of the {len(need)} chunks are not there and are read as empty (a masked scan leaves out what is not papyrus)")
         return dict(chunks=len(need), downloaded=len(missing), downloaded_gb=gb, absent_on_server=self.absent)
 
     def sample(self, zyx):

@@ -9,6 +9,7 @@ repaired first, and how much the "nothing" is worth.
 ## The chain
 
 ```bash
+.venv/bin/pip install pyarrow==27.0.0      # these tools need it, the others do not
 # the dataset: 18 parquet files, data only, into data/atlas15k/
 .venv/bin/python -I tools/atlas_index.py data/atlas15k out/atlas/index.tsv
 
@@ -50,7 +51,7 @@ centimetre and judged.
 | at the traced surface | the patches of all sixteen volumes | 58 squares of a centimetre grown at the most lit patches, 116 pictures | one square of interest to both models; six neighbours on its sheet were not, so it is not a find |
 | one layer away (10 to 14 voxels), both sides | 8,176 patches at -14,-12,-10 and +10,+12,+14 | 39 squares of a centimetre on fifteen volumes, cut at the depth the patch pointed to | no picture reached the line in either model (highest 5 and 5; known letters scored up to 10) |
 
-The second screen came from the depth finding of the README: if the writing can lie one layer from a traced
+The second screen came from the depth finding of `docs/REPORT.md`: if the writing can lie one layer from a traced
 surface, read there. A written face shows in one layer order only, and which order follows from which way the
 face looks. So of the four readings of a patch (toward the core or outward, each order) two can fit a written face and
 two cannot. Over all volumes the two that can fit put 1,082 patches into the band the picks were taken from, the two

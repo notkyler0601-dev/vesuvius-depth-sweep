@@ -1,7 +1,7 @@
 #!/bin/bash
 # Depth sweep of one rendered square: draw it deeper, read it with an ink model at many depths in both layer orders,
 # and tabulate where the model sees ink.  Made after the finding that two public 9 um ink models see the known
-# letters of PHerc0814 only 12 to 16 voxels toward the core of the organisers' traced surface (README.md).
+# letters of PHerc0814 only 12 to 16 voxels toward the core of the organisers' traced surface (docs/REPORT.md, section 1).
 #
 #   tools/depth_sweep.sh <square dir> <volume zarr url> <chunk cache dir> <out dir> [key=value ...]
 #
@@ -54,23 +54,27 @@ fi
 if [ "$model" = prize0211 ]; then
   ck=${ck:-models/prize0211/studio-softloss-20261023-ema.safetensors}
   M=$O/prize0211; mkdir -p "$M/pred"
-  # one run gives both orders: with shift s, "fwd" has the window's sheet layer at stored offset s, "rev" at -s
+  # one run gives both orders: with shift s, "fwd" has the window's sheet layer at stored offset s, "rev" at -s.
+  # summary.json is written last, so it says that a run came to its end
   for c in ${centres//,/ }; do
     for s in $c $((-c)); do
-      [ -f "$M/shift_$s/mean_fwd.npy" ] || ( cd "$R" && "$PYINK" -I -u tools/prize0211_ink.py "$O/layers.npy" "$O/mask.npy" "$M/shift_$s" "$ck" stride=$stride shift=$s ) > "$M/shift_$s.log" 2>&1 < /dev/null
-      [ -f "$M/shift_$s/mean_fwd.npy" ] || { echo "depth_sweep: the model did not finish at shift $s: $(tail -n 2 "$M/shift_$s.log")"; exit 1; }
+      [ -f "$M/shift_$s/summary.json" ] || ( cd "$R" && "$PYINK" -I -u tools/prize0211_ink.py "$O/layers.npy" "$O/mask.npy" "$M/shift_$s" "$ck" stride=$stride shift=$s ) > "$M/shift_$s.log" 2>&1 < /dev/null
+      [ -f "$M/shift_$s/summary.json" ] || { echo "depth_sweep: the model did not finish at shift $s: $(tail -n 2 "$M/shift_$s.log")"; exit 1; }
     done
-    cp -f "$M/shift_$c/mean_fwd.npy" "$M/pred/prize0211_c$(printf '%+d' $c)_fwd.npy"
-    cp -f "$M/shift_$((-c))/mean_rev.npy" "$M/pred/prize0211_c$(printf '%+d' $c)_rev.npy"
+    cp -f "$M/shift_$c/mean_fwd.npy" "$M/pred/prize0211_c$(printf '%+d' $c)_fwd.npy" &&
+      cp -f "$M/shift_$((-c))/mean_rev.npy" "$M/pred/prize0211_c$(printf '%+d' $c)_rev.npy" || { echo "depth_sweep: the maps of depth $c were not copied"; exit 1; }
   done
   name=prize0211
 else
   ck=${ck:-models/reader-v3/reader-v3.pth}
   name=$(basename "$ck" .pth)
+  case "$name" in step-*) name=$(basename "$(dirname "$ck")")_$name;; esac    # as tools/window_ink.py names the maps of such a checkpoint
   mkdir -p "$O/$name"
-  if [ ! -f "$O/$name/summary.json" ]; then
+  all_read() { local c; for c in ${centres//,/ }; do [ -f "$O/$name/pred/${name}_c$(printf '%+d' $c)_rev.png" ] || return 1; done; }
+  if [ ! -f "$O/$name/summary.json" ] || ! all_read; then
     ( cd "$R" && "$PYINK" -I -u tools/train_predict.py "$O/layers.npy" "$O/mask.npy" "$O/$name" "$ck" "$centres" 192 2 ) 2>&1 < /dev/null | grep -v -i warn > "$O/$name/log.txt"
   fi
   [ -f "$O/$name/summary.json" ] || { echo "depth_sweep: the model did not finish: $(tail -n 2 "$O/$name/log.txt")"; exit 1; }
+  all_read || { echo "depth_sweep: not every depth of $centres was read; half= (now $half) has to be 8 more than the largest of them"; exit 1; }
 fi
-"$PY" -I tools/depth_table.py "$O" model=$name "${extra[@]}"
+"$PY" -I tools/depth_table.py "$O" "model=$name" "${extra[@]}"

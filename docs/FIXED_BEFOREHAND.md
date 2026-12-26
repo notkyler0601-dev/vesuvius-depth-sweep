@@ -1,5 +1,8 @@
 # What was fixed before the results, and what was changed after
 
+*Where this file says "the README", read `docs/REPORT.md`: until December 26, 2026 that report was the README. The text
+below is unchanged.*
+
 The README says of several expectations and marks that they were "fixed beforehand". They were written into the
 project's notebook before the numbers they concern existed. The notebook and its history are not public, so the
 order of events rests on our word. This file gives the entries, so that at least their content can be checked

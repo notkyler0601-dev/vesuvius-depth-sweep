@@ -1,5 +1,5 @@
 #!/bin/bash
-# A control for section 1 of the README: the four known squares cut from the surface exactly as published, without
+# A control for section 1 of docs/REPORT.md: the four known squares cut from the surface exactly as published, without
 # the smoothing that examples/pherc0814/run.sh applies first, and swept with Reader V3 at the same thirteen depths.
 #
 #   bash examples/pherc0814/unsmoothed.sh

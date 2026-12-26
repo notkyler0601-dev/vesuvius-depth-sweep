@@ -1,7 +1,7 @@
 # Squares of sheet 20250926051122 that were read on the 2.399 um scan (examples/pherc0814/sharp_check.sh).
-# The four known squares were read first (the sharp read can be checked there). The list is in the order of the
-# README's tables: the known region, then the squares that count as a test.
-# README.md, section 2, says how each was chosen and which of them count as a test.
+# The four known squares were read first (the sharp read can be checked there). The list is in the order of
+# the tables of docs/REPORT.md: the known region, then the squares that count as a test.
+# docs/REPORT.md, section 2, says how each was chosen and which of them count as a test.
 # id               row0  col0   how it was chosen
 sq_r2082_c28262    2082  28262  known ink (a square of section 1)
 sq_r2162_c29342    2162  29342  known ink (a square of section 1)

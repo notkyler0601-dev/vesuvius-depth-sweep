@@ -7,16 +7,19 @@ Downloads only the full-resolution chunks the sheet passes through.
 Writes <out_dir>/k<k>_layers.npy  (2*half+1, Z, X) uint8, sheet at index half, offsets along the in-slice normal,
        <out_dir>/k<k>_xyz.npz     full-res scan coordinates of every flat pixel + trust mask.
 """
+import json
 import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from functools import lru_cache
 
 import numpy as np
 from scipy import ndimage as ndi
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])   # our own tools folder (the -I flag leaves it out)
 from fetch_level import get  # noqa: E402
+from scan_cache import claim_cache  # noqa: E402
 
 # The scan the chunks come from.  SCROLL_ID and SCROLL_SCAN in the environment (the same two that along_band.sh reads)
 # point every tool that loads chunks through this module at another scroll of the same release.  Left unset it is
@@ -27,9 +30,10 @@ SCROLL_SCAN = os.environ.get("SCROLL_SCAN", "20250521120456")
 # SCROLL_VOLTAG: the middle of the volume's name; 9.362um-1.2m-113keV for the scrolls scanned on July 20, 2025.
 SCROLL_VOLTAG = os.environ.get("SCROLL_VOLTAG", "8.640um-1.2m-116keV")
 VOL = f"https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/{SCROLL_ID}/volumes/{SCROLL_SCAN}-{SCROLL_VOLTAG}-masked.zarr"
-# How the chunks of VOL are stored.  "" = plain 128^3 bytes (the scans of the 2025 release).  "blosc" = each chunk is one
-# blosc frame (the reconstructions published in December 2026, e.g. ...-vctomo-pag1000-masked.zarr); it is unpacked with
-# numcodecs after reading, the cache keeps the bytes as downloaded.  Unpacking only decompresses; nothing is executed.
+# How the chunks of VOL are stored.  Plain 128^3 bytes (the scans of the 2025 release) are used as they are.  "blosc" = each
+# chunk is one blosc frame (the reconstructions published in December 2026, e.g. ...-vctomo-pag1000-masked.zarr); it is
+# unpacked with numcodecs after reading, the cache keeps the bytes as downloaded.  Unpacking only decompresses; nothing is
+# executed.  Left unset, the scan is asked (its 0/.zarray) as soon as a chunk is not plain.
 VOL_CODEC = os.environ.get("SCROLL_CODEC", "")
 
 
@@ -38,7 +42,6 @@ def find_origin(work):
     samples the wrong part of the scan and still writes a normal-looking stack.  Looked for, in this order: the
     ORIGIN_L1 environment variable ("z,y,x"), <work>/origin.json (assembled pieces), <work>/box.json, and box.json in
     the folder above <work> (a band folder with runs A, B, ...)."""
-    import json
     env = os.environ.get("ORIGIN_L1")
     if env:
         o = tuple(int(v) for v in env.split(","))
@@ -98,12 +101,33 @@ def load_chunk_real(c, cache):
         with open(part, "wb") as f:
             f.write(raw)
         os.replace(part, path)
-    if VOL_CODEC == "blosc" and raw and len(raw) != CH ** 3:
+    if raw and len(raw) != CH ** 3:
+        raw = unpacked(raw, path)
+    return c, (np.frombuffer(raw, np.uint8).reshape(CH, CH, CH) if raw else None)
+
+
+@lru_cache(maxsize=None)
+def scan_codec(vol):
+    """What the scan at <vol> says its chunks are packed with: "" for plain bytes, else the name of the packing."""
+    meta = get(f"{vol}/0/.zarray")
+    return ((json.loads(meta).get("compressor") if meta else None) or {}).get("id", "")
+
+
+def unpacked(raw, path):
+    """The 128^3 bytes of a chunk that did not come as plain bytes.  One that cannot be unpacked stops the run: it must not
+    pass for a place without papyrus."""
+    codec = VOL_CODEC or scan_codec(VOL)
+    if codec not in ("", "blosc"):
+        raise SystemExit(f"sheet_fullres.py: the scan's chunks are packed with {codec!r}, which this tool cannot unpack (known: blosc)")
+    if codec == "blosc":
         import numcodecs
-        raw = bytes(numcodecs.Blosc().decode(raw))
-    elif VOL_CODEC not in ("", "blosc"):
-        raise SystemExit(f"sheet_fullres.py: unknown SCROLL_CODEC / codec {VOL_CODEC!r} (known: blosc)")
-    return c, (None if len(raw) != CH ** 3 else np.frombuffer(raw, np.uint8).reshape(CH, CH, CH))
+        try:
+            raw = bytes(numcodecs.Blosc().decode(raw))
+        except (RuntimeError, ValueError):
+            raw = b""
+    if len(raw) != CH ** 3:
+        raise SystemExit(f"sheet_fullres.py: {path} is damaged or is not a chunk of 128 x 128 x 128 bytes; delete it and start again")
+    return raw
 
 
 def main():
@@ -149,7 +173,7 @@ def main():
     gy0 = oy + ylo
 
     cache = sys.argv[5] if len(sys.argv) > 5 else default_cache()
-    os.makedirs(cache, exist_ok=True)
+    claim_cache(cache, VOL)
 
     def work_chunk(c):
         return load_chunk(c, cache)

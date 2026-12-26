@@ -1,4 +1,4 @@
-"""The README's tables, printed as Markdown from the tables that examples/pherc0814/figures.py writes.
+"""The tables of docs/REPORT.md, section 1, printed as Markdown from the tables that examples/pherc0814/figures.py writes.
 
   tables.py <results/pherc0814>
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Squares of the sheet looked at in the scroll's 2.4 um scan (README.md, "Both layers on the sharper scan").
+# Squares of the sheet looked at in the scroll's 2.4 um scan (docs/REPORT.md, "Both layers on the sharper scan").
 #
 #   bash examples/pherc0814/sharp_check.sh [places file]        (default: examples/pherc0814/sharp_places.txt)
 #

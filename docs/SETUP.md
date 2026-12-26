@@ -1,29 +1,35 @@
 # Set-up
 
 Everything runs from the repository's root. Downloads and results go to `data/`, `out/`, `other/`, `models/` and
-`vendor/`, which git ignores. Tested on Linux with one RTX 5080 (16 GB); the readers also run on Apple silicon (`mps`),
-more slowly.
+`vendor/`, which git ignores. Tested on Linux with one RTX 5080 (16 GB): a square of a centimetre at five depths takes
+about 20 seconds there. The readers also run on Apple silicon (`mps`), more slowly: the same square at nine depths took
+three and a half minutes on a MacBook Pro (M5 Pro) that was busy with other work. Putting the squares of a whole sheet
+together takes about 41 bytes of memory per pixel at nine depths: about 12 GB for a sheet as large as ours (51,780 by 5,400
+pixels), estimated from a smaller piece.
+
+| you want to | steps |
+|---|---|
+| run the one-minute check (`bash tests/run.sh`) | 1, and of that only `.venv` |
+| read a sheet with Reader V3 (`tools/read_sheet.sh`, `examples/pherc0814/run.sh reader-v3`) | 1, 2, and the first download of 3 |
+| use the PHerc0211 prize model too | 1, 2, 3 |
+| check against the sharper scan (`examples/pherc0814/sharp_check.sh`) | 1, 2, 3, 5 |
 
 ## 1. Two Python environments
 
 ```bash
-# rendering and tables (no GPU): Python 3.12
+# cutting, tables and pictures (no graphics card): Python 3.12
 python3.12 -m venv .venv
-.venv/bin/pip install numpy scipy pillow tifffile requests numcodecs pyarrow
+.venv/bin/pip install -r requirements.txt
 
 # the ink models: Python 3.12 with PyTorch
 python3.12 -m venv .venv-ink
-.venv-ink/bin/pip install torch torchvision timm einops numpy scipy scikit-image pillow tifffile zarr numcodecs \
-    safetensors huggingface_hub pyyaml tqdm psutil imageio
+.venv-ink/bin/pip install -r requirements-ink.txt
 ```
 
-We made ours with [uv](https://docs.astral.sh/uv/), which is the form that was tested from nothing on December 24,
-2026 (`uv venv --python 3.12 .venv` and `uv pip install --python .venv/bin/python ...` with the same package lists):
-the check of step 4 then gave the same table as before, digit for digit.
-
-Versions the results in this repository were made with: numpy 2.5.5, scipy 1.18.1, pillow 13.0.0, tifffile
-2026.12.12, numcodecs 0.17.1 (0.18.0 in the test from nothing), requests 2.34.2, pyarrow 27.0.0; torch 2.16.0
-(CUDA 13.2), torchvision 0.29.2, timm 1.0.32, einops 0.8.2, zarr 3.4.2 (3.5.0 in the test from nothing).
+The two lists hold the versions the results in this repository were made with (torch 2.16.0 with CUDA 13.2). We made ours
+with [uv](https://docs.astral.sh/uv/) (`uv venv --python 3.12 .venv` and `uv pip install --python .venv/bin/python ...`).
+A test from nothing on December 24, 2026, with the same packages at the versions of that day (numcodecs 0.18.0 and zarr
+3.5.0 were newer than ours), gave the table of step 4 back digit for digit.
 
 Every tool is run with `-I` (isolated mode), for example `.venv/bin/python -I -u tools/restack.py ...`, so that a
 downloaded file can never be picked up as a module. The tools add their own folder to the path themselves.
@@ -58,11 +64,12 @@ numbers), every tensor matched by name and shape.
 ## 4. Check
 
 ```bash
-bash examples/pherc0814/run.sh reader-v3
+bash tests/run.sh                          # the tools, on a made-up scroll: under a minute, no graphics card
+bash examples/pherc0814/run.sh reader-v3   # the tools and the model, on the real scan
 ```
 
-cuts four squares of about a centimetre from a public traced sheet of PHerc0814, reads each at thirteen depths and writes
-`out/pherc0814/<square>/sweep/reader-v3/depth.jpg`. The numbers it prints should match
+The second one cuts four squares of about a centimetre from a public traced sheet of PHerc0814, reads each at thirteen
+depths and writes `out/pherc0814/<square>/sweep/reader-v3/depth.jpg`. The numbers it prints should match
 `results/pherc0814/depth_by_offset.tsv`: on our machine a run from freshly made environments gave the same table
 digit for digit; on other hardware expect the third decimal to move. It downloads about 1.1 GB (scan chunks and the
 organisers' four published pictures) and takes about five minutes.

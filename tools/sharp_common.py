@@ -21,6 +21,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import numpy as np
 from scipy import ndimage as ndi
 
+from scan_cache import claim_cache                                   # the tool that imports this module has put our folder on the path
+
 BUCKET = "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com"
 AGENT = "Mozilla/5.0 (compatible; data-fetch)"
 _lock = threading.Lock()
@@ -97,6 +99,7 @@ class Volume:
     def __init__(self, url, level, cache, ledger=None):
         self.url, self.level, self.cache, self.ledger = url.rstrip("/"), int(level), cache.rstrip("/"), ledger
         self.dir = f"{self.cache}/L{self.level}"
+        claim_cache(self.cache, self.url)
         os.makedirs(self.dir, exist_ok=True)
         meta = f"{self.dir}/zarray.json"
         if not os.path.exists(meta):

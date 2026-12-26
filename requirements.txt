@@ -1,0 +1,8 @@
+# .venv: everything but the ink models (Python 3.12; no graphics card).  The versions the results here were made with.
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+tifffile==2026.12.12
+requests==2.34.2
+numcodecs==0.17.1
+# The ATLAS-15k tools of docs/ATLAS_SCREEN.md need one more: pyarrow==27.0.0

@@ -9,6 +9,7 @@ import json
 import os
 import sys
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import numpy as np
@@ -26,15 +27,20 @@ def session():
 
 
 def get(url, tries=5):
+    """The bytes behind <url>, or None if there is nothing.  A path without http is read from this computer's disk."""
+    if not url.startswith(("http://", "https://")):
+        return open(url, "rb").read() if os.path.isfile(url) else None
     last = None
-    for _ in range(tries):
+    for k in range(tries):
+        if k:
+            time.sleep(2 ** k)                      # 2, 4, 8, 16 seconds: a short break in the connection passes
         try:
             r = session().get(url, timeout=60)
             if r.status_code in (403, 404):
                 return None
             r.raise_for_status()
             return r.content
-        except Exception as e:  # network hiccup: retry
+        except Exception as e:                      # network hiccup: retry
             last = e
     raise RuntimeError(f"failed {url}: {last}")
 

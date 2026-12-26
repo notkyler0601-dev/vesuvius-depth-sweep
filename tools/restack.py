@@ -65,7 +65,8 @@ def main():
     box = Box(lo, hi)
     say(f"{src}: spacing {step:g} voxels, {2 * half + 1} layers, reach +-{reach:g} voxels; scan box {box.a.nbytes / 1e9:.2f} GB")
     dl = box.fill(chunks_touched(*ends) & box.chunks(), opt["cache"], float(opt["max_gb"]), int(os.environ.get("FETCH_THREADS", "16")))
-    layers = np.lib.format.open_memmap(f"{out}/layers.npy", "w+", np.uint8, (2 * half + 1, N, N))
+    part = f"{out}/layers.part.npy"                 # gets its name at the very end: a layers.npy is always a finished one
+    layers = np.lib.format.open_memmap(part, "w+", np.uint8, (2 * half + 1, N, N))
     blank = mask == 0
     for k in range(2 * half + 1):
         v = box.sample(centre + (k - half) * step * normal)
@@ -86,6 +87,7 @@ def main():
             info["same_as_render"] = dict(identical_values=float((diff == 0).mean()), largest_difference=int(diff.max()), differing_by_more_than_1=float((diff > 1).mean()))
             say(f"   against the render's own stack: {info['same_as_render']['identical_values']:.4%} of the values identical, largest difference {info['same_as_render']['largest_difference']}")
     json.dump(info, open(f"{out}/restack.json", "w"), indent=1)
+    os.replace(part, f"{out}/layers.npy")
     say(f"   saved {out}/layers.npy; mean brightness on the piece, every 4th layer: " + " ".join(f"{v:.0f}" for v in prof[::4]))
 
 

@@ -1,4 +1,4 @@
-"""Tables and figures of the depth test on PHerc0814 (README.md), from the sweeps examples/pherc0814/run.sh made.
+"""Tables and figures of the depth test on PHerc0814 (docs/REPORT.md, section 1), from the sweeps examples/pherc0814/run.sh made.
 
   figures.py <sweeps root> <published pictures dir> <known ink dir> <tables out dir> <figures out dir>
 

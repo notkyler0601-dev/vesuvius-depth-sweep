@@ -1,5 +1,5 @@
 #!/bin/bash
-# The depth test on PHerc0814, from public data only (README.md, "Reproduce").
+# The depth test on PHerc0814, from public data only (README.md, "Reproduce the measurements").
 #
 #   bash examples/pherc0814/run.sh [reader-v3] [prize0211]        (default: both models)
 #
@@ -7,7 +7,7 @@
 # four squares (a centimetre a side, overlapping) where their own 2.4 um scan shows letters, and reads each at thirteen depths in both layer
 # orders.  Needs the set-up of docs/SETUP.md (two Python environments, the weights, the organisers' code).
 # Downloads about 0.9 GB of scan chunks into data/pherc0814/chunks and 0.2 GB of published pictures.  Writes out/pherc0814/<square>/sweep/<model>/
-# depth.tsv and depth.jpg, then the tables and figures of the README (examples/pherc0814/figures.py).
+# depth.tsv and depth.jpg, then the tables and figures of docs/REPORT.md, section 1 (examples/pherc0814/figures.py).
 set -e
 cd "$(cd "$(dirname "$0")/../.." && pwd)"
 PY=${PY:-.venv/bin/python}

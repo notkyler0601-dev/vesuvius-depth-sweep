@@ -7,9 +7,10 @@ reads them from X-ray scans: a sheet of papyrus is traced through the scan, and 
 the writing is one papyrus layer further in, that picture comes out nearly blank. This tool runs the same public model along
 the same trace at many depths and gives you one picture for each.
 
-**Why it is good.** On four squares of our test sheet a sharper scan shows where the ink is. The four published pictures match
-it hardly better than a coin flip: 0.50 to 0.59, where 0.5 is guessing and 1 is perfect. One of the same models, read 0.11 mm
-deeper, scores **0.78 to 0.88**. Nothing has to be trained, and the whole sheet took 48 minutes on one gaming graphics card.
+**Key results.** On four squares of our test sheet, a sharper scan shows where the ink is. Measured against it, the four
+published pictures score 0.50 to 0.59, little better than chance (0.5 is chance, 1 is a perfect match). One of the same
+models, read 0.11 mm deeper, scores **0.78 to 0.88**. No training is required, and the whole sheet took 48 minutes on a
+single consumer graphics card.
 
 ![Three pictures of the same square centimetre of papyrus. The published picture is almost blank and scores 0.57. The same model read 0.11 mm deeper shows letters and scores 0.88. The third shows the ink that is known from a sharper scan.](docs/figures/opening.png)
 

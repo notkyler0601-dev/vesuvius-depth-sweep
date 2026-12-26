@@ -6,7 +6,7 @@ The measurements, the tables in `results/` and the pictures attached to the rele
 
 **New**
 
-- The README says first what this does and why it is good. The full text of the measurements moved to
+- The README now opens with what the tool does and its key results. The full text of the measurements moved to
   [docs/REPORT.md](docs/REPORT.md).
 - `tools/read_sheet.sh` reads a whole traced sheet, or a part of one, with one command.
 - `tests/run.sh` checks the whole chain on a small made-up scroll, without a graphics card or a model.

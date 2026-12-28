@@ -1,0 +1,5 @@
+# sheet, row, column, depth where it lights most, how it was chosen (sharp_places.py)
+20260220213127 1024 2048 -16 rises most, lit share +15.1 points
+20260221022814 2048 1024 -16 rises next most, lit share +10.7 points
+20260220213127 2048 0 -16 drawn at random, lit share +8.4 points
+20260221022814 1024 1024 -16 drawn at random, lit share +7.3 points

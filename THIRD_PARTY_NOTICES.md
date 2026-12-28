@@ -66,7 +66,13 @@ and carries the same licence, not the MIT licence of the code:
   (`...-new_canon_autoresearch_recipe-tile256-stride128.tif`): the "known ink" of the depth test;
 - PHerc0814, scan `20260309142202-2.399um-0.2m-78keV-masked.zarr`, read by `examples/pherc0814/sharp_check.sh`;
 - the organisers' registration of those two scans, copied into `examples/pherc0814/registration_2p399_to_9p362.json`
-  from their catalogue (`metadata.json` in the bucket's root, sample PHerc0814, `volume_transforms`, revision 2).
+  from their catalogue (`metadata.json` in the bucket's root, sample PHerc0814, `volume_transforms`, revision 2);
+- PHerc0841, scans `20250821151531-9.366um-1.2m-113keV-masked.zarr` and `20260319124803-2.403um-0.2m-77keV-masked.zarr`, and the
+  organisers' registration of the two (`examples/pherc0841/registration_2p403_to_9p366.json`, copied as above, revision 2);
+- the organisers' sheets `20260220213127`, `20260220214732` and `20260221022814` of PHerc0841, their four published ink pictures of each
+  on the 9.366 um scan, and their picture of each on the 2.403 um scan (the "known ink" there);
+- PHerc0139, scan `20250728140407-9.362um-1.2m-113keV-masked.zarr`, the organisers' traced turns w023 to w059 of it, and their pictures of
+  six of these (w036 to w038, w051 to w053) on the 2.399 um scan `20260102150214`.
 
 `examples/pherc0814/centre_line.json` is our own: the scroll's centre line in the 9.362 um scan, fitted to the turns
 of the sheet (it only tells the tools which side of the sheet faces outward).

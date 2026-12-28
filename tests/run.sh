@@ -22,6 +22,11 @@ run() {                                          # <name> <arguments of tools/re
   bash tools/read_sheet.sh "$sheet" "$scan" "$out" "weights=$P/$T/stand-in.pth" "$@" > $T/$name.log 2>&1
   echo $? > $T/$name.exit
 }
+beside() {                                       # <name> <run> <picture> <options of tools/beside_check.py ...>: the second sheet beside a run
+  local name=$1 read=$2 picture=$3; shift 3
+  "$PY" -I tools/beside_check.py "$T/$read" $S/sheet_below $S/$picture $T/$name "$@" > $T/$name.log 2>&1
+  echo $? > $T/$name.exit
+}
 by_hand() {                                      # <name> <folder for pieces of the scan> <scan>: one square, step by step, as tools/README.md shows it
   ( "$PY" -I tools/tifxyz_smooth.py $S/sheet $T/$1/surface sigma=24 &&
     "$PY" -I -u tools/tifxyz_direct.py $T/$1/surface 0 0 460 $T/$1/square umbilicus=$S/centre_line.json &&
@@ -39,18 +44,20 @@ over_the_web() {                                 # the sheet and the scan behind
 }
 S=$T/scroll
 # at once: the sheet; its mirror image with and without the centre line; a window of the sheet, with spaces in the names
-# and a checkpoint called step-<n>; the other model; a square by hand; the sheet through web addresses
+# and a checkpoint called step-<n>; the other model; the sheet on a finer grid; a square by hand; the sheet through web addresses
 run read      $S/sheet          $S/scan.zarr $T/read      name=tiny centres=-16,-12,-8,0,+12 published=$T/published.tif known=$T/known.tsv known_dir=$T/known &
-run mirror    $S/sheet_mirrored $S/scan.zarr $T/mirror    name=tiny centres=-12,12 cols=0-460 core=$S/centre_line.json &
+run mirror    $S/sheet_mirrored $S/scan.zarr $T/mirror    name=tiny centres=-12,0,12 cols=0-460 core=$S/centre_line.json &
 run mirror_nc $S/sheet_mirrored $S/scan.zarr $T/mirror_nc name=tiny centres=-12,12 cols=0-460 &
 run window    $S/sheet          $S/scan.zarr "$T/a window" name=tiny centres=-12 cols=300-760 smooth=0 "weights=$P/$T/a run/step-10.pth" &
 run prize     $S/sheet          $S/scan.zarr $T/prize     name=tiny centres=-12 cols=0-460 model=prize0211 published=$T/published_16bit.tif &
+run fine      $S/sheet_fine     $S/scan.zarr $T/fine      name=tiny centres=-12 cols=0-460 &
 by_hand hand $T/pieces $S/scan.zarr &
 over_the_web &
 wait
 # at once: the other layer order of the mirrored sheet, which is only drawn; a scan with a third of its pieces missing
 run mirror_fwd $S/sheet_mirrored $S/scan.zarr $T/mirror_nc name=tiny centres=-12,12 cols=0-460 order=fwd &
-run gaps       $S/sheet          $T/gaps.zarr $T/gaps     name=tiny centres=-12 cols=0-460 &
+{ run gaps     $S/sheet          $T/gaps.zarr $T/gaps     name=tiny centres=-8 cols=0-460
+  beside beside_unread gaps below.png; } &                                 # the second sheet lies at a depth that was not read
 # and seven that have to stop with a sentence
 run no_scan   $S/sheet          $S/nothing   $T/no_scan &
 run elsewhere $T/elsewhere      $S/scan.zarr $T/elsewhere_read &
@@ -60,5 +67,19 @@ run fraction  $S/sheet          $S/scan.zarr $T/fraction  cache_gb=0.5 &
 cp -R $T/pieces $T/pieces_damaged; one=$(ls -S $T/pieces_damaged/*.bin | head -1); head -c 1000 "$one" > "$one.cut"; mv "$one.cut" "$one"
 by_hand damaged   $T/pieces_damaged $S/scan.zarr &
 by_hand two_scans $T/pieces         $T/gaps.zarr &
+# at once too: the sheet beside a second one, traced in the next layer, for every kind of run and picture; asked for at a
+# distance where there is none; and with three pictures that cannot be used
+beside beside          read   below.png published=$T/published.tif &
+beside beside_none     read   below.png near=30 far=40 &
+beside beside_copy     read   below_copy.png drawn_on=copy &
+beside beside_uncopied read   below_copy.png &
+beside beside_mirror   mirror below.png &
+beside beside_16bit    read   below_16bit.tif published=$T/published_16bit.tif &
+beside beside_fine     fine   below.png &
+beside beside_prize    prize  below.png &
+beside beside_window   "a window" below.png near=10.5 &
+beside beside_cut      read   below_cut.png &
+beside beside_mask     read   below_mask.png &
+beside beside_none_there read nothing.png &
 wait
 "$PY" -I tests/check.py judge $T

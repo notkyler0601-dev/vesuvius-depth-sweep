@@ -1,13 +1,15 @@
 # The measurements, in full
 
 This is the long version of the [README](../README.md): every number, how it was measured, and what it does not show.
-Paths are given from the repository's root. Until December 26, 2026 this text was the README itself; the measurements
-and the numbers have not changed since the first release.
+Paths are given from the repository's root. Until December 26, 2026 this text was the README itself. Sections 1 to 5 are
+the first release's measurements, on PHerc0814; their numbers have not changed. Sections 6 and 7, on two more scrolls,
+were added on December 27, 2026.
 
 **On this page:** [In numbers](#in-numbers) · [1. Where the ink is known](#1-where-the-ink-is-known) ·
 [2. The whole sheet](#2-the-whole-sheet) · [Both layers on the sharper scan](#both-layers-on-the-sharper-scan) ·
 [3. What this does not show](#3-what-this-does-not-show) · [4. Where no ink is known](#4-where-no-ink-is-known) ·
-[5. What was run from a clean copy](#5-what-was-run-from-a-clean-copy)
+[5. What was run from a clean copy](#5-what-was-run-from-a-clean-copy) ·
+[6. A second scroll, PHerc0841](#6-a-second-scroll-pherc0841) · [7. A third scroll, PHerc0139](#7-a-third-scroll-pherc0139)
 
 The ink picture of a traced sheet is made from a stack of layers centred on the traced surface. We read 15 squares
 of the organisers' auto-grown sheet `20250926051122` of PHerc0814 a second time on the scroll's sharper scan. There
@@ -17,15 +19,18 @@ the core, 109 to 143 um away. The organisers' published Reader V3 picture of the
 second layer and the layer the surface runs in is almost blank. So all four published pictures of the sheet are near
 chance against the known ink there, and the same public model on the same surface, read 12 voxels deeper, shows it.
 
-No model was trained. Everything here is on PHerc0814, a scroll that is already being read, because that is where
-the ground truth is: the organisers' 2.4 um scan shows letters that their 9.362 um scan of the same scroll can be
-tested against. It is a measured case and a set of tools. It is not a new reading of any text.
+No model was trained. All of this is on scrolls that are already being read, because that is where the ground truth is:
+the organisers' 2.4 um scan shows letters that their 9 um scan of the same scroll can be tested against. The report is
+about PHerc0814 up to section 5. Sections 6 and 7 test the same thing on PHerc0841 and PHerc0139, where the layers beside a
+trace are traced too. These are measured cases and a set of tools, not a new reading of any text.
 
 ## In numbers
 
 - **Where the ink is known: four overlapping squares, 2.8 cm2 together.** The four published pictures of the sheet score AUC 0.50 to 0.59 against the known ink (the layer the surface runs in is almost blank there). Reader V3 on the same surface, 12 voxels deeper: 0.78 to 0.88; the PHerc0211 prize model there: 0.82 to 0.88.
 - **The sharper scan, 10 squares outside the known region (1 picked by eye, 9 by rule).** Expected beforehand: each sharp layer agrees better with the 9.362 um read at its own depth than with the read at the other depth. It holds on 9 of the 10. The read 12 voxels deeper correlates with the sharp scan's next layer at +0.05 to +0.60 (median +0.40; +0.54 on the 3 squares that lie over the sheet's own next turn, +0.26 on the other 7); the published picture at -0.06 to +0.18; the other layer order, a control, at -0.11 to +0.24. The stricter marks set beforehand for one picture of all depths were both met on 4 of the 10.
 - **The whole sheet, 77 cm2 of traced surface.** In 1.2 mm blocks Reader V3 lights 33% of the blocks at the surface and 24% 12 voxels deeper (the other layer order, a control: 16% and 17%). On the 10 squares read on the sharper scan, the sharp model lights the next layer in 58% of the blocks the deeper read lights and in 9% of those it does not. A lit block is a place to look, not a count of ink. Where the sheet passes beneath itself at that depth (7% of its points), the deeper read correlates with the organisers' published picture one turn further on at +0.84; four controls give +0.07 to +0.18.
+- **PHerc0841, the writing beside a trace, 9.2 cm2, every overlap read from both sides (section 6).** Where one of three neighbouring sheets lies 10 to 18 voxels from another, the reading at that distance scores 0.84 against the ink known on the neighbour, the four published pictures at the trace 0.53 to 0.55; the two controls 0.55 and 0.50. The model was not trained on this scroll. The mark set beforehand was missed: 2 of 4 pairs of sheets met it, two thirds were asked for. At 18 to 30 voxels (5.2 cm2) the same mark was met, 3 of 4 pairs: 0.83, the published pictures 0.51 to 0.57, controls 0.53 and 0.50. On the scroll's sharper scan the reading 16 voxels to the side correlates with the next layer at +0.50 to +0.69, the reading at the trace at +0.01 to +0.09; the rule set beforehand held on all 4 squares. On each sheet's own writing the sweep gains nothing.
+- **PHerc0139, the same for the turns on both sides of two traces, 19.0 cm2 (section 7).** 0.83 at the neighbour's depth, 0.51 at the trace, controls 0.50 and 0.54; the mark set beforehand was met, by all 4 pairs. The model was trained on other turns of this scroll, not on these.
 
 ## 1. Where the ink is known
 
@@ -64,10 +69,12 @@ published Reader V3 picture (they correlate at +0.77 to +0.82). So depth account
 of the surface does not (the control at the end of this section).
 
 Two cautions about these scores. The depth of 12 voxels was found on these squares, by the sweep below, so they do
-not test that choice; the squares of section 2 do. And the models may know this scroll: the prize model's author
-lists PHerc0814 among the scrolls it was trained on, and Reader V3's model card does not name its training scrolls.
-We did not check whether either model saw labels of this region. The scores say at which depth the ink is. They do
-not say how well a model reads a scroll it has never seen.
+not test that choice; the squares of section 2 do. And the models know this scroll. Reader V3's
+[training file](https://github.com/DomRusso2/reader-v3/blob/main/train_config.json) names this very sheet, read at its traced surface,
+and a sheet of PHerc0814 numbered 46527, which is the number of the sheet whose sharp picture is our known ink. The prize model's
+author lists PHerc0814 among the scrolls it was trained on. The scores say at which depth the ink is: the same model does not show
+it at the trace. They do not say how well a model reads writing it has never seen. For that see section 6, on a scroll that was
+left out of Reader V3's training. (Until December 27, 2026 this text said only that the models may know the scroll.)
 
 The window is narrow. Reader V3 by offset from the traced surface (in voxels; negative is toward the core), in both
 layer orders:
@@ -246,8 +253,9 @@ Both marks are met on 4 of the 10 squares, the correlation mark on 5 and the AUC
 
 ## 3. What this does not show
 
-- **It is one sheet of one scroll.** How a traced surface lies to the writing depends on the tracer and on the
-  sheet, and other teams sweep depth for their own segments. What is shown here is a measured case where the
+- **Sections 1 and 2 are one sheet of one scroll.** How a traced surface lies to the writing depends on the tracer and on
+  the sheet, and other teams sweep depth for their own segments. On the other two scrolls the traces lie on their own
+  writing (sections 6 and 7). What is shown on PHerc0814 is a measured case where the
   published pictures of a sheet do not show what the sharper scan shows one layer away, and tools that find it on
   the 9.362 um scan.
 - **Whose ink the deeper layer is, is not decided here.** Scrolls are as a rule written on one side, so where both
@@ -261,7 +269,7 @@ Both marks are met on 4 of the 10 squares, the correlation mark on 5 and the AUC
 - **Other traced sheets may show the same ink.** A scroll has many traced sheets, and one that runs in the deeper
   layer shows that layer's ink, as the organisers' natively traced 2.4 um sheet does in the known squares. Which
   other published sheets cover the rest was not checked.
-- **The models may know this scroll.** See the cautions in section 1. The check on the sharper scan compares two
+- **The models know this scroll.** See the cautions in section 1. The check on the sharper scan compares two
   models' pictures; neither is ink seen by eye. The sharp-scan model's card names one other scroll and unnamed
   "other scrolls" as its training data, so it may know this scroll too.
 - **The known ink is itself a model's picture** (the organisers' ink picture of the 2.4 um scan), carried onto the
@@ -311,8 +319,201 @@ one of the four known squares (`sq_r2082_c28262`): the 65 layers cut for that sq
 scan of their own, packed the way the organisers pack their newest scans, and the tool read it with Reader V3 on a Mac.
 All 18 scores (nine depths, both layer orders) came out within 0.0001 of `results/pherc0814/depth_by_offset.tsv`, and no
 pixel of the 18 maps differed by more than 1 on the scale of 0 to 255. The self-test (`tests/run.sh`) also runs it on a
-made-up scroll, from folders and through the web addresses of a small server on the same computer. It has not been run
-from beginning to end on the organisers' own web addresses yet; the scripts of the published case, which use the same
-tools underneath, were.
+made-up scroll, from folders and through the web addresses of a small server on the same computer. On December 27, 2026 it was
+run from beginning to end on the organisers' own web addresses, sheet and scan, for one square of PHerc0841 (sheet
+`20260220213127`, row 1024, column 2048; 0.4 GB): all 18 maps are the same in every pixel as those read from a copy of
+the sheet on disk.
 
 `docs/SETUP.md` has the set-up, and the README the commands.
+
+## 6. A second scroll, PHerc0841
+
+*Added on December 27, 2026. The rules were written before the results they concern;
+[FIXED_BEFOREHAND.md](FIXED_BEFOREHAND.md#the-second-scroll-december-27-2026) gives them with their times, and what was changed
+afterwards.*
+
+PHerc0841 is already being read too, and it is the cleaner test: the author of Reader V3 left the whole scroll out of the training,
+because the organisers keep it for validation. Three neighbouring sheets of 12 to 13 cm2 are published with a 9.366 um scan, with four ink
+pictures each on that scan and one each on the scroll's sharper scan (2.403 um), which serves as the known ink. Below, sheet 1 is
+`20260220213127`, sheet 2 `20260220214732` and sheet 3 `20260221022814`; sheet 2 runs on one side of sheet 1, sheet 3 on the other. All
+three were read whole with `tools/read_sheet.sh` as it comes: Reader V3, nine depths, both layer orders.
+
+### A sheet's own writing: no gain
+
+![The published picture, this tool at its best depth, and the known ink, on the square with the median gain. The first two look alike and score 0.88 and 0.86.](figures/pherc0841_own.png)
+
+These traces already run in the writing, and there the sweep adds nothing. Against each sheet's own known ink the published Reader V3
+pictures score 0.85 to 0.89 (median over the squares of a sheet), our best depth 0.85 to 0.86, or 0.85 to 0.89 on the surface as
+published, and that depth lies within 4 voxels of the trace on every sheet. The square above is the one with the median gain (-0.02), as
+fixed beforehand.
+
+| sheet | surface | squares | published | at -16 | at -12 | at -8 | at -4 | at 0 | at +4 | at +8 | at +12 | at +16 | all depths in one |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `20260220213127` | smoothed over 24 voxels | 16 | 0.88 | 0.51 | 0.58 | 0.73 | 0.86 | 0.85 | 0.81 | 0.69 | 0.61 | 0.57 | 0.81 |
+| `20260220214732` | smoothed over 24 voxels | 17 | 0.89 | 0.48 | 0.63 | 0.73 | 0.82 | 0.86 | 0.81 | 0.66 | 0.59 | 0.59 | 0.82 |
+| `20260221022814` | smoothed over 24 voxels | 17 | 0.85 | 0.57 | 0.65 | 0.73 | 0.81 | 0.85 | 0.81 | 0.70 | 0.61 | 0.55 | 0.79 |
+| `20260220213127` | as published | 16 | 0.88 | 0.48 | 0.58 | 0.76 | 0.86 | 0.87 | 0.82 | 0.68 | 0.62 | 0.54 | 0.81 |
+| `20260220214732` | as published | 17 | 0.89 | 0.46 | 0.56 | 0.72 | 0.82 | 0.89 | 0.82 | 0.63 | 0.54 | 0.58 | 0.82 |
+| `20260221022814` | as published | 17 | 0.85 | 0.57 | 0.63 | 0.73 | 0.82 | 0.85 | 0.82 | 0.69 | 0.57 | 0.53 | 0.81 |
+
+With the depth chosen on the left half of a sheet and scored on the right half, as fixed beforehand:
+
+| sheet | surface | depth chosen | published | at that depth | verdict |
+|---|---|---|---|---|---|
+| `20260220213127` | smoothed over 24 voxels | -4 | 0.89 | 0.82 | loss |
+| `20260220214732` | smoothed over 24 voxels | 0 | 0.88 | 0.86 | no gain |
+| `20260221022814` | smoothed over 24 voxels | 0 | 0.84 | 0.82 | no gain |
+| `20260220213127` | as published | 0 | 0.89 | 0.86 | no gain |
+| `20260220214732` | as published | 0 | 0.88 | 0.87 | no gain |
+| `20260221022814` | as published | 0 | 0.84 | 0.84 | no gain |
+
+The squares of the last row and column overlap their neighbours by up to 64% and count in full, as the rule has it. One verdict depends on
+that: without the two squares of sheet 1 that overlap by more than half, its smoothed reading would lose 0.03 instead of 0.06, which is
+"no gain".
+
+This test favours the trace: its known ink was drawn there, so it cannot show writing that lies beside it. That is the next question.
+
+### The writing of the sheet beside it: shown, with one of two marks missed
+
+![Sheet 1 at three depths, and under each the known ink of the sheet that lies there.](figures/pherc0841_layers.png)
+
+Where two of the three sheets lie 10 to 18 voxels (0.09 to 0.17 mm) apart, one was read at the distance of the other and scored against
+the ink known on the other. The distance comes from the two surfaces alone; no ink was used to choose it. This question was not part of
+the first plan: it was added, with its marks, when the first sheet had shown no gain, before any of its scores was computed.
+
+| sheet read | ink known on | distance, voxels | area, cm2 | published | at the trace | at its depth | other order | other side | that sheet's own published picture | mark | chance |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `20260220213127` | `20260220214732` | 10 to 18 (-12) | 3.7 | 0.51 | 0.52 | **0.84** | 0.55 | 0.48 | 0.87 | met | 0.46 to 0.55 |
+| `20260220213127` | `20260221022814` | 10 to 18 (+14) | 0.7 | 0.61 | 0.63 | **0.77** | 0.49 | 0.60 | 0.77 | not met | 0.40 to 0.76 |
+| `20260220214732` | `20260220213127` | 10 to 18 (+12) | 3.7 | 0.55 | 0.57 | **0.86** | 0.57 | 0.52 | 0.89 | met | 0.49 to 0.60 |
+| `20260220214732` | `20260221022814` | 10 to 18 (+16) | 0.1 | 0.45 | 0.57 | **0.65** | 0.73 | 0.56 | 0.54 | under 0.5 cm2 | 0.23 to 0.73 |
+| `20260221022814` | `20260220213127` | 10 to 18 (-15) | 0.8 | 0.55 | 0.51 | **0.83** | 0.65 | 0.41 | 0.84 | not met | 0.38 to 0.62 |
+| `20260221022814` | `20260220214732` | 10 to 18 (-16) | 0.1 | 0.43 | 0.36 | **0.67** | 0.63 | 0.54 | 0.77 | under 0.5 cm2 | 0.40 to 0.60 |
+| **all pairs** |  | 10 to 18 | 9.2 | 0.53 | 0.54 | **0.84** | 0.55 | 0.50 | 0.87 | not met (2 of 4 pairs) | 0.50 to 0.55 |
+
+- **All pairs together, 9.2 cm2** (every overlap of two sheets counts twice, once read from either side): 0.84 at the depth of the
+  neighbouring sheet, against 0.53 for the published Reader V3 picture at the trace; the other three published pictures score 0.55 each.
+  The same depth in the wrong layer order scores 0.55, the same distance on the other side of the trace 0.50. The neighbour's own
+  published picture scores 0.87 there: one sheet's trace shows the writing of the next nearly as well as that sheet's own trace does.
+- **The mark set beforehand was missed at this distance.** It asked for 0.70 or more, 0.10 above the published picture and both controls
+  under 0.60, on all pairs together and on two thirds of the pairs of 0.5 cm2 or more. All pairs together meet it, but only 2 of the 4
+  pairs do. The other two are the small ones (0.7 and 0.8 cm2), and each fails by one control (0.604 and 0.651).
+- **What so small an area can say** was measured afterwards. Known ink taken from eight other places of the sheet, 4.7 mm or more away,
+  scores 0.38 to 0.76 on the two small pairs and 0.46 to 0.60 on the two large ones. So the 0.77 of the smallest pair says little by
+  itself.
+- **New ink only.** Where the trace's own sharp picture is bare, so that nothing counts that the sheet shows by itself: 0.85 against 0.47.
+- **One fixed depth instead of the exact distance** (noticed afterwards). In the places of this test, 12 voxels on the neighbour's side
+  score within 0.02 of the depth taken from the surfaces, on every pair of 0.5 cm2 or more: there the writing stands in one picture of the
+  sweep. But only the second trace says where those places are. Over a whole overlap a single depth loses more; a table further down shows
+  how much.
+- **The depth matters.** In the same places on sheet 1, the reading at -12 scores 0.83 against the ink of sheet 2 and 0.59 against sheet
+  1's own; the reading at 0 scores 0.52 and 0.87.
+
+**Farther away, 18 to 30 voxels (0.17 to 0.28 mm).** This second range was fixed beforehand too; six more depths were read for it. Here
+the mark was met: on all pairs together, 5.2 cm2, and on 3 of the 4 pairs of 0.5 cm2 or more; the fourth fails by one control (0.613). The
+reading at the depth of the neighbouring sheet scores 0.83, the published Reader V3 picture 0.55 and the other three 0.51 to 0.57; the
+wrong layer order 0.53, the other side 0.50. Where the trace's own sharp picture is bare: 0.83 against 0.53. In these places one fixed
+depth of 24 voxels scores at most 0.022 less than the depth taken from the surfaces, on pairs of 0.5 cm2 or more. The margin of the mark
+is small: with both ranges counted as one test, 5 of the 8 pairs would meet it, just under two thirds.
+
+| sheet read | ink known on | distance, voxels | area, cm2 | published | at the trace | at its depth | other order | other side | that sheet's own published picture | mark | chance |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `20260220213127` | `20260220214732` | 18 to 30 (-20) | 0.4 | 0.55 | 0.58 | **0.84** | 0.60 | 0.42 | 0.85 | under 0.5 cm2 | 0.42 to 0.62 |
+| `20260220213127` | `20260221022814` | 18 to 30 (+25) | 1.4 | 0.45 | 0.49 | **0.77** | 0.48 | 0.53 | 0.78 | met | 0.47 to 0.57 |
+| `20260220214732` | `20260220213127` | 18 to 30 (+20) | 0.4 | 0.61 | 0.68 | **0.84** | 0.47 | 0.51 | 0.89 | under 0.5 cm2 | 0.27 to 0.67 |
+| `20260220214732` | `20260221022814` | 18 to 30 (+24) | 0.8 | 0.59 | 0.57 | **0.79** | 0.47 | 0.52 | 0.81 | met | 0.38 to 0.62 |
+| `20260221022814` | `20260220213127` | 18 to 30 (-25) | 1.4 | 0.54 | 0.54 | **0.88** | 0.53 | 0.44 | 0.90 | met | 0.43 to 0.61 |
+| `20260221022814` | `20260220214732` | 18 to 30 (-24) | 0.9 | 0.56 | 0.55 | **0.83** | 0.61 | 0.59 | 0.87 | not met | 0.52 to 0.67 |
+| **all pairs** |  | 18 to 30 | 5.2 | 0.55 | 0.55 | **0.83** | 0.53 | 0.50 | 0.85 | met (3 of 4 pairs) | 0.47 to 0.58 |
+
+**One depth for a whole overlap.** Without a second trace nobody knows the distance, and it changes from place to place. Counted over all
+places where the neighbour lies less than 30 voxels away on that side, one depth of 12 voxels scores 0.78 and 0.79 on the two largest
+overlaps, where the exact distance gives 0.84 and 0.85; on the smaller ones it falls further behind. So several depths have to be looked
+at. (Measured afterwards; no mark uses it.)
+
+| sheet read | ink known on | distance, voxels | area, cm2 | published | at its depth | at 8 on that side | at 12 on that side | at 16 on that side | at 24 on that side |
+|---|---|---|---|---|---|---|---|---|---|
+| `20260220213127` | `20260220214732` | 0 to -30 | 11.7 | 0.66 | **0.84** | 0.79 | 0.78 | 0.72 | 0.54 |
+| `20260220213127` | `20260221022814` | 0 to +30 | 2.3 | 0.57 | **0.78** | 0.60 | 0.61 | 0.60 | 0.66 |
+| `20260220214732` | `20260220213127` | 0 to +30 | 11.7 | 0.68 | **0.85** | 0.82 | 0.79 | 0.74 | 0.61 |
+| `20260220214732` | `20260221022814` | 0 to +30 | 1.0 | 0.59 | **0.77** | 0.63 | 0.70 | 0.75 | 0.76 |
+| `20260221022814` | `20260220213127` | 0 to -30 | 2.4 | 0.58 | **0.87** | 0.68 | 0.73 | 0.74 | 0.80 |
+| `20260221022814` | `20260220214732` | 0 to -30 | 1.1 | 0.57 | **0.83** | 0.62 | 0.69 | 0.73 | 0.84 |
+
+### On the sharper scan: confirmed on all four squares
+
+![Four squares of about 1 cm. The 9 um scan read at the trace looks like the sharper scan's picture of the traced layer, and read 0.15 mm to the side like its picture of the next layer.](figures/pherc0841_sharp.png)
+
+The known ink used so far was drawn along other traces. Does the sharper scan show the same along this trace, in the layer beside it? Four
+squares were carried into the scroll's 2.403 um scan with the organisers' registration, and the organisers' model for such scans (Hecate
+2.4 um) read two layers there: the one the trace runs in, and the next one on the minus side. The squares and the rule were fixed before
+any of that data was fetched: the two squares on which the lit area grows most with depth, and two drawn at random from the rest. All four
+are shown.
+
+- **The rule set beforehand held on all four.** It asked that the deep reading (16 voxels) correlates more with the next layer's sharp map
+  than the reading at the trace does, and the reading at the trace more with its own layer's. With the next layer the deep reading
+  correlates at +0.50 to +0.69, the reading at the trace at +0.01 to +0.09 and the published picture at +0.01 to +0.08; with the traced
+  layer the reading at the trace correlates at +0.43 to +0.54 and the deep one at +0.02 to +0.14.
+- **No known ink chose the depth.** By the rule it is the depth, 8 or more voxels from the trace, at which the model lights the largest
+  share of the square. On all four that was -16, the last depth read on that side.
+- **Control.** At the same depth in the wrong layer order, the correlation with the next layer is 0.00 to +0.16.
+- **The distance fits.** On the sharper scan the two layers lie 0.13 to 0.15 mm apart; the depth read is 0.15 mm.
+- **Not every lit place is confirmed.** Of the 123 blocks of 1.2 mm that the deep reading lights, the sharper scan lights 85 in the next
+  layer (69%); of the other 190 blocks it lights 13%. (On PHerc0814: 58% and 9%.)
+
+| square | chosen | distance of the layers, mm | own layer: read at the trace | read deep | next layer: read at the trace | read deep | published picture | other order, deep | blocks lit by the deep reading that the sharp scan lights in the next layer | of the other blocks | confirmed |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `20260220213127`, row 1024, column 2048 | rises most | 0.13 | **+0.52** | +0.06 | +0.09 | **+0.69** | +0.02 | +0.02 | 34 of 40 | 11 of 41 | yes |
+| `20260221022814`, row 2048, column 1024 | rises next most | 0.14 | **+0.47** | +0.14 | +0.06 | **+0.55** | +0.01 | +0.05 | 21 of 32 | 7 of 49 | yes |
+| `20260220213127`, row 2048, column 0 | drawn at random | 0.14 | **+0.43** | +0.02 | +0.01 | **+0.67** | +0.04 | 0.00 | 15 of 22 | 1 of 48 | yes |
+| `20260221022814`, row 1024, column 1024 | drawn at random | 0.15 | **+0.54** | +0.12 | +0.05 | **+0.50** | +0.08 | +0.16 | 15 of 29 | 6 of 52 | yes |
+
+What it means: on a 9 um scan, one trace can show the writing of the papyrus layer beside it before that layer is traced. It is no new
+text here, since the neighbouring sheets are traced already; that is what makes the test possible.
+
+## 7. A third scroll, PHerc0139
+
+*Added on December 27, 2026. Turns, windows and marks were written down before any of the ink pictures named here was fetched or opened
+([FIXED_BEFOREHAND.md](FIXED_BEFOREHAND.md#the-third-scroll-december-27-2026)).*
+
+![One trace at three depths, 3 by 3 cm, and under each the known ink of the turn that lies there.](figures/pherc0139_turns.png)
+
+On PHerc0139 the organisers traced 37 neighbouring turns of the roll, each with a picture of the scroll's sharper scan (2.399 um). So for
+nearly every trace the writing on both sides of it is known. By its training file, Reader V3 was trained on 26 of these 37. The ink to be
+found here is therefore on four of the others: turns w036 and w038, on both sides of the trace of w037, and w051 and w053, on both sides
+of the trace of w052. Along each of the two traces one window of 3 by 3 squares (3.1 by 3.1 cm) was read on the 9.362 um scan, with
+`tools/read_sheet.sh` as it comes. The windows were chosen by one thing, the area over which both neighbours lie 10 to 18 voxels away.
+No 9 um ink picture of these turns is published, so "at the trace" is our own reading there.
+
+| trace read | ink known on turn | distance, voxels | area, cm2 | at the trace | at its depth | other order | other side | mark | chance |
+|---|---|---|---|---|---|---|---|---|---|
+| w037 | w036 | 10 to 18 (-13) | 4.0 | 0.52 | **0.81** | 0.55 | 0.53 | met | 0.47 to 0.62 |
+| w037 | w038 | 10 to 18 (+12) | 5.0 | 0.56 | **0.78** | 0.39 | 0.51 | met | 0.54 to 0.57 |
+| w052 | w051 | 10 to 18 (-13) | 5.6 | 0.42 | **0.89** | 0.48 | 0.54 | met | 0.57 to 0.66 |
+| w052 | w053 | 10 to 18 (+14) | 4.3 | 0.47 | **0.74** | 0.48 | 0.48 | met | 0.47 to 0.64 |
+| **all pairs** |  | 10 to 18 | 19.0 | 0.51 | **0.83** | 0.50 | 0.54 | met (4 of 4 pairs) | 0.57 to 0.62 |
+
+- **The mark set beforehand was met**, by all four pairs; three were needed. It asked for 0.70 or more, 0.10 above the reading at the
+  trace and both controls under 0.60, on each pair and on all of them together.
+- **All four together, 19.0 cm2:** 0.83 at the depth of the neighbouring turn, 0.51 at the trace. The same depth in the wrong layer order
+  scores 0.50, the same distance on the other side of the trace 0.54. Known ink taken from eight other places of the neighbour, 4.7 mm or
+  more away, scores 0.57 to 0.62.
+- **New ink only.** Where the trace's own sharp picture is bare: 0.83 against 0.49, and all four pairs meet the mark.
+- **One fixed depth instead of the exact distance.** In the places that count, 12 voxels toward the core or outward score within 0.02 of
+  the depth taken from the surfaces on every pair (noticed afterwards). That is how the picture above was made. Along either trace each of
+  the three turns shows at its own depth:
+
+![The score by depth along both traces, against the known ink of three turns each.](figures/pherc0139_by_depth.png)
+
+The two traces lie on their own writing: against the ink of w037 the best depth within 4 voxels of the trace scores 0.83 (median over 9
+squares; 0.70 was asked for as a check of the chain), against that of w052 0.86 (7 squares), and the other layer order at best 0.49 and
+0.63 (w052 is itself a turn of the training file, so its own score shows only that the chain works; no mark uses it).
+
+**How often a neighbour is in reach.** Over all 37 turns, leaving out two pairs that are the same papyrus traced twice, the next turn lies
+10 to 18 voxels from a trace, the range tested here, on 46% of the 1,075 cm2 where both are traced; it lies nearer on 34%, 18 to 30 voxels
+away on 17%, and farther on 3% (`examples/pherc0139/spacing.py`, geometry only).
+
+**What this does and does not show.** The four turns were not in the training file, but the scroll was: the model knows its papyrus, its
+ink and its hand from other turns. So this is a test on unseen turns, not on an unseen scroll; section 6 is that. Places where one of the
+four passes within 6 voxels of any turn of the training file were left out (2.1 cm2). And it is no new text: all of these turns are traced
+already, and their pictures are published.

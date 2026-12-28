@@ -3,6 +3,7 @@
   sharp_confirm.py <sharp run dir> <id> <row0> <col0> <9 um sweep dir> <published picture, tif> <out prefix>
                    [model=reader-v3] [order=rev] [centres=-16,-12,-8,-4,0] [truth=<picture or .npy> valid=<picture or .npy>]
                    [sheet=<out prefix of tools/sheet_compose.py> rules=region,pixmax] [deeper=-12]
+                   [scan=9.362] [next="toward the core"]        (only words: the scan and the side, as they are to be called)
 
 <sharp run dir>/h/<id>__own/prob_rev_s0.npy and <id>__next/prob_rev_s0.npy are the organisers' sharp-scan model's maps
 of the square after it was carried into the scroll's 2.4 um scan (tools/sharp_from9.py, tools/sharp_render.py,
@@ -47,7 +48,8 @@ def corr(a, b):
 
 def main():
     a = [v for v in sys.argv[1:] if "=" not in v]
-    o = dict(model="reader-v3", order="rev", centres="-16,-12,-8,-4,0", truth="", valid="", sheet="", rules="region,pixmax", deeper="-12")
+    o = dict(model="reader-v3", order="rev", centres="-16,-12,-8,-4,0", truth="", valid="", sheet="", rules="region,pixmax", deeper="-12",
+             scan="9.362", next="toward the core")
     o.update(v.split("=", 1) for v in sys.argv[1:] if "=" in v)
     if len(a) != 7:
         raise SystemExit(__doc__)
@@ -67,7 +69,7 @@ def main():
     pub = np.asarray(Image.open(pubf))
     pub = (pub[..., 0] if pub.ndim == 3 else pub)[r0:r0 + n, c0:c0 + n].astype(np.float32) / 255.0
     res = dict(id=sid, row0=r0, col0=c0, sharp_lit={w: float((sharp[w][mask] > 0.5).mean()) for w in sharp}, S_lit=float((S[mask] > 0.5).mean()))
-    print(f"{sid}: sharp model lit on {100 * res['sharp_lit']['own']:.1f}% (own layer), {100 * res['sharp_lit']['next']:.1f}% (next layer toward the core), {100 * res['S_lit']:.1f}% (either)")
+    print(f"{sid}: sharp model lit on {100 * res['sharp_lit']['own']:.1f}% (own layer), {100 * res['sharp_lit']['next']:.1f}% (next layer {o['next']}), {100 * res['S_lit']:.1f}% (either)")
     res["corr"] = {w: {str(c): corr(maps[c][mask], sharp[w][mask]) for c in centres} for w in sharp}
     res["corr_published"] = {w: corr(pub[mask], sharp[w][mask]) for w in sharp}
     res["data"] = float(mask.mean())
@@ -116,8 +118,9 @@ def main():
         res["auc_truth"] = {nm: auc(x, tink, tbare) for nm, x in cells + [("sharp S", S), ("sharp own", sharp["own"]), ("sharp next", sharp["next"])]}
         print("  AUC against the organisers' own sharp picture: " + "  ".join(f"{nm} {v:.3f}" for nm, v in res["auc_truth"].items()))
     T, f = 520, font(22)
-    tiles = [("published (9.362 um, at the surface)", pub), ("here, 9.362 um, at the surface", maps[0]), ("2.4 um scan: layer of the surface", sharp["own"]),
-             (f"here, 9.362 um, {-dp} voxels deeper", maps[dp]), ("2.4 um scan: next layer toward the core", sharp["next"])]
+    beside = f"{-dp} voxels deeper" if o["next"] == "toward the core" else f"at {dp:+d} voxels"
+    tiles = [(f"published ({o['scan']} um, at the surface)", pub), (f"here, {o['scan']} um, at the surface", maps[0]), ("2.4 um scan: layer of the surface", sharp["own"]),
+             (f"here, {o['scan']} um, {beside}", maps[dp]), (f"2.4 um scan: next layer {o['next']}", sharp["next"])]
     if known is not None:
         tiles.append(("known ink (the organisers' 2.4 um picture)", np.asarray(known, np.float32) / max(1.0, float(np.max(known)))))
     img = Image.new("L", (len(tiles) * (T + 8) + 8, T + 44), 255)

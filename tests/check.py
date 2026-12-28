@@ -34,6 +34,10 @@ def prepare(t):
     surface = np.asarray(Image.open(f"{t}/scroll/surface.png"))
     Image.fromarray(surface).save(f"{t}/published.tif")            # what a read at the traced surface would show
     tifffile.imwrite(f"{t}/published_16bit.tif", surface.astype(np.uint16) * 257)
+    tifffile.imwrite(f"{t}/scroll/below_16bit.tif", np.asarray(Image.open(f"{t}/scroll/below.png")).astype(">u2") * 257, byteorder=">")
+    whole = Image.open(f"{t}/scroll/below.png")                     # a part of it, and a mask of zeros and ones
+    whole.crop((0, 0, whole.width, whole.height * 9 // 10)).save(f"{t}/scroll/below_cut.png")
+    Image.fromarray((np.asarray(whole) > 127).astype(np.uint8)).save(f"{t}/scroll/below_mask.png")
     os.makedirs(f"{t}/known", exist_ok=True)
     Image.fromarray(deeper[:460, :460]).save(f"{t}/known/left_ink.png")
     Image.fromarray(np.full((460, 460), 255, np.uint8)).save(f"{t}/known/left_valid.png")
@@ -68,7 +72,8 @@ def judge(t):
     where = np.zeros(deeper.shape, bool)
     where[EDGE:440 - EDGE, EDGE:900 - EDGE] = True                  # the grid's last points are at row 440, column 900
     exits = {n: int(open(f"{t}/{n}.exit").read()) for n in ("read", "mirror", "mirror_nc", "window", "no_scan", "elsewhere", "mixed", "bad_range", "hand", "damaged", "mirror_fwd", "web", "no_sheet", "prize",
-                                                             "gaps", "fraction", "two_scans")}
+                                                             "gaps", "fraction", "two_scans", "fine", "beside", "beside_none", "beside_copy", "beside_uncopied", "beside_mirror",
+                                                             "beside_16bit", "beside_fine", "beside_prize", "beside_window", "beside_unread", "beside_cut", "beside_mask", "beside_none_there")}
     log = {n: open(f"{t}/{n}.log").read() for n in exits}
 
     print("the score")
@@ -144,6 +149,25 @@ def judge(t):
     check("a sheet and a scan behind web addresses give the same", score(w, deeper, part) > 0.95 and len(pieces) > 0,
           f"score {score(w, deeper, part):.2f}, {len(pieces)} pieces of the scan fetched")
 
+    print("a second sheet, traced in the next layer")
+    def beside(n):
+        """The distance and the scores of one run of the tool; without a result nothing passes."""
+        j = json.load(open(f"{t}/{n}.json")) if exits[n] == 0 else {}
+        return j.get("median_distance", 0), {**{k: float("nan") for k in ("at its depth", "at the trace", "published", "other order")}, **j.get("scores", {})}
+    d, s = beside("beside")
+    check("tools/beside_check.py finds it 13 voxels to the minus side", abs(d + 13) < 1, f"{d:+.1f}")
+    check("the reading at that depth shows what that sheet's own picture shows", s["at its depth"] > 0.95, f"score {s['at its depth']:.2f}")
+    others = {n: s.get(n, float("nan")) for n in ("at the trace", "published", "other order", "other side")}
+    check("the reading at the trace, the published picture and both controls do not", all(v < 0.6 for v in others.values()), ", ".join(f"{n} {v:.2f}" for n, v in others.items()))
+    for n, what in (("beside_mirror", "it also finds it on a sheet whose grid faces the core, read with core="), ("beside_fine", "on a sheet with a grid point every 10 pixels"),
+                    ("beside_prize", "in a run with the other model, at two depths only"), ("beside_window", "and in a part of the sheet that was read without smoothing")):
+        d, x = beside(n)
+        check(what, abs(d + 13) < 1 and x["at its depth"] > 0.95 and x["at the trace"] < 0.6 and x["other order"] < 0.6 and ("other side" in x) == (n == "beside_mirror"), f"{d:+.1f}, score {x['at its depth']:.2f}")
+    x = beside("beside_16bit")[1]
+    check("pictures of 16 bits give the same scores as those of 8", all(abs(x.get(n, float("nan")) - v) < 0.005 for n, v in s.items()), ", ".join(f"{n} {v:.2f}" for n, v in x.items() if n in s))
+    copy, uncopied = (beside(n)[1]["at its depth"] for n in ("beside_copy", "beside_uncopied"))
+    check("a picture drawn on a finer copy of the grid is laid right with drawn_on=copy", copy > 0.95 and uncopied < copy - 0.02, f"score {copy:.2f}, without it {uncopied:.2f}")
+
     print("a scan with gaps")
     check("the pieces that are not there are counted", exits["gaps"] == 0 and "pieces of the scan are not there" in log["gaps"],
           ([ln.split("; ")[-1] for ln in log["gaps"].splitlines() if "not there" in ln] or [""])[0])
@@ -159,7 +183,11 @@ def judge(t):
                            ("no_sheet", "a web address without a sheet", "could not fetch"),
                            ("mixed", "other settings in the same folder", "made with other settings"), ("bad_range", "rows outside the sheet", "rows= and cols="),
                            ("fraction", "half a gigabyte", "whole numbers"), ("damaged", "a damaged piece of the scan", "is damaged"),
-                           ("two_scans", "two scans in one folder of pieces", "pieces of another scan")):
+                           ("two_scans", "two scans in one folder of pieces", "pieces of another scan"),
+                           ("beside_none", "no other sheet at that distance", "nowhere 30 to 40 voxels away"),
+                           ("beside_unread", "another sheet at a depth that was not read", "nothing was read within 2 voxels of it"),
+                           ("beside_cut", "a picture of a part of the other sheet", "does not have the shape"), ("beside_mask", "a picture without known ink", "too few to score"),
+                           ("beside_none_there", "a picture that is not there", "there is no picture")):
         check(what, exits[n] != 0 and words in log[n], log[n].strip().splitlines()[-1][:110])
 
 

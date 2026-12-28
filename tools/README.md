@@ -29,9 +29,24 @@ bash tools/depth_sweep.sh out/sq <scan> data/chunks out/sq/sweep model=reader-v3
 1,157 pixels are about 1 cm on a 9 um scan. This writes `out/sq/sweep/reader-v3/depth.tsv` (share lit and score for every
 depth and order), `depth.jpg` and one picture per depth.
 
+## Check a depth against another traced sheet
+
+| tool | what it does |
+|---|---|
+| **`beside_check.py`** | finds where a second traced sheet runs beside the one that was read, and scores the reading at that depth against the second sheet's own picture. A check of the depth that needs no sharper scan and no second model |
+
+```bash
+.venv/bin/python -I tools/beside_check.py out/my_sheet <the second sheet> <its picture> out/beside
+```
+
+The depth comes from the two surfaces alone. The scores of the reading at the trace, of the other layer order and of the other side
+stand beside it as controls. A picture made from the same scan by the same model confirms the depth, not the ink, because both see the same
+voxels; one from a sharper scan or by another model says something about the ink as well. The picture has to show the whole sheet; its
+scale does not matter, and 8 and 16 bits both work. For a picture that the organisers drew on a sharper scan, add `drawn_on=copy`.
+
 ## Check a depth against a sharper scan
 
-`examples/pherc0814/sharp_check.sh` runs these in this order.
+`examples/pherc0814/sharp_check.sh` and `examples/pherc0841/sharp_check.sh` run these in this order.
 
 | tool | what it does |
 |---|---|

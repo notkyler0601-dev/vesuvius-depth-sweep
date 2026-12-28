@@ -10,9 +10,9 @@ pixels), estimated from a smaller piece.
 | you want to | steps |
 |---|---|
 | run the one-minute check (`bash tests/run.sh`) | 1, and of that only `.venv` |
-| read a sheet with Reader V3 (`tools/read_sheet.sh`, `examples/pherc0814/run.sh reader-v3`) | 1, 2, and the first download of 3 |
+| read a sheet with Reader V3 (`tools/read_sheet.sh`, `examples/pherc0814/run.sh reader-v3`, `run.sh` of the other two scrolls) | 1, 2, and the first download of 3 |
 | use the PHerc0211 prize model too | 1, 2, 3 |
-| check against the sharper scan (`examples/pherc0814/sharp_check.sh`) | 1, 2, 3, 5 |
+| check against the sharper scan (`sharp_check.sh` in `examples/pherc0814/` and `examples/pherc0841/`) | 1, 2, 3, 5 |
 
 ## 1. Two Python environments
 
@@ -74,7 +74,7 @@ depths and writes `out/pherc0814/<square>/sweep/reader-v3/depth.jpg`. The number
 digit for digit; on other hardware expect the third decimal to move. It downloads about 1.1 GB (scan chunks and the
 organisers' four published pictures) and takes about five minutes.
 
-## 5. The sharp-scan model (only for `examples/pherc0814/sharp_check.sh`)
+## 5. The sharp-scan model (only for the two `sharp_check.sh`)
 
 ```bash
 mkdir -p models/hecate vendor/hecate

@@ -7,6 +7,10 @@ checked to the pixel, with no download and no graphics card.
 Writes <out dir>/scan.zarr       the "scan": zarr v2, chunks of 128 voxels, packed with blosc, one resolution level
        <out dir>/sheet/          the traced sheet as tifxyz, one grid point every 20 pixels
        <out dir>/sheet_mirrored/ the same surface with its columns running the other way, so that its normal points inward
+       <out dir>/sheet_fine/     the same surface with one grid point every 10 pixels
+       <out dir>/sheet_below/    a smaller sheet traced in the next layer toward the core, with a grid of its own, and
+       <out dir>/below.png       the letters on it, on that grid, two pixels a voxel
+       <out dir>/below_copy.png  the same, drawn on a copy of that grid four times finer, which begins before its first point
        <out dir>/centre_line.json   the scroll's axis
        <out dir>/deeper.png, surface.png   the letters of the next layer toward the core, and of the traced layer, on
                                  the grid of the sheet's flat picture
@@ -89,14 +93,27 @@ def main():
                     f.write(codec.encode(np.clip(np.rint(v), 0, 255).astype(np.uint8).tobytes()))
 
     # the traced sheet: rows run along the axis, columns round it
-    row, col = np.meshgrid(np.arange(0, ROWS, STEP), np.arange(0, COLS, STEP), indexing="ij")
-    t = T0 + col / R
-    grid = dict(x=YX0 + R * np.cos(t), y=YX0 + R * np.sin(t), z=Z0 + row)
-    for name, flip in (("sheet", False), ("sheet_mirrored", True)):
+    for name, flip, step in (("sheet", False, STEP), ("sheet_mirrored", True, STEP), ("sheet_fine", False, STEP // 2)):
+        row, col = np.meshgrid(np.arange(0, ROWS, step), np.arange(0, COLS, step), indexing="ij")
+        t = T0 + col / R
         os.makedirs(f"{out}/{name}", exist_ok=True)
-        for c, v in grid.items():
+        for c, v in dict(x=YX0 + R * np.cos(t), y=YX0 + R * np.sin(t), z=Z0 + row).items():
             tifffile.imwrite(f"{out}/{name}/{c}.tif", (v[:, ::-1] if flip else v).astype(np.float32))
-        json.dump(dict(format="tifxyz", type="seg", uuid=name, scale=[1.0 / STEP, 1.0 / STEP]), open(f"{out}/{name}/meta.json", "w"))
+        json.dump(dict(format="tifxyz", type="seg", uuid=name, scale=[1.0 / step, 1.0 / step]), open(f"{out}/{name}/meta.json", "w"))
+    # a second trace, in the next layer toward the core
+    rb, row0, col0, rows, cols = R - SPACING, 40, 60, 380, 780
+    row, col = np.meshgrid(np.arange(0, rows, STEP), np.arange(0, cols, STEP), indexing="ij")
+    t = T0 + col0 / R + col / rb
+    os.makedirs(f"{out}/sheet_below", exist_ok=True)
+    for c, v in dict(x=YX0 + rb * np.cos(t), y=YX0 + rb * np.sin(t), z=Z0 + row0 + row).items():
+        tifffile.imwrite(f"{out}/sheet_below/{c}.tif", v.astype(np.float32))
+    json.dump(dict(format="tifxyz", type="seg", uuid="sheet_below", scale=[1.0 / STEP, 1.0 / STEP]), open(f"{out}/sheet_below/meta.json", "w"))
+    for name, fine, first in (("below", 2, 0.0), ("below_copy", 4, STEP / 2 * (1 / 4 - 1))):
+        r, c = (np.arange(fine * v) / fine + first for v in (rows, cols))
+        r, c = r + row0, col0 + c * R / rb
+        below = deeper[np.clip(np.rint(r).astype(int), 0, ROWS - 1)][:, np.clip(np.rint(c).astype(int), 0, COLS - 1)]
+        Image.fromarray((below * 254 + 1).astype(np.uint8)).save(f"{out}/{name}.png")
+
     json.dump(dict(control_points=[dict(x=YX0, y=YX0, z=0.0), dict(x=YX0, y=YX0, z=float(shape[0]))]), open(f"{out}/centre_line.json", "w"))
     print(f"made {out}: a scan of {shape[0]} x {shape[1]} x {shape[2]} voxels, a traced sheet of {ROWS} x {COLS} pixels")
 

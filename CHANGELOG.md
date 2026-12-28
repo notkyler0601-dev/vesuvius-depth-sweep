@@ -1,5 +1,25 @@
 # What changed
 
+## December 27, 2026
+
+**New measurements.** The first release measured one sheet of PHerc0814. Two more scrolls are added, by rules written down beforehand
+([docs/FIXED_BEFOREHAND.md](docs/FIXED_BEFOREHAND.md#the-second-scroll-december-27-2026)). The numbers of PHerc0814 have not changed.
+
+- PHerc0841, a scroll that Reader V3 was not trained on: three neighbouring sheets, read whole, and four squares of them on the scroll's
+  sharper scan ([docs/REPORT.md, section 6](docs/REPORT.md#6-a-second-scroll-pherc0841)).
+- PHerc0139: the turns on both sides of two traces ([section 7](docs/REPORT.md#7-a-third-scroll-pherc0139)).
+
+**New tools**
+
+- `tools/beside_check.py` checks the depth of a reading against the published picture of a sheet that is traced beside it. It needs no sharper
+  scan and no second model.
+- `examples/pherc0841/` and `examples/pherc0139/` reproduce the two new measurements.
+
+**Corrected**
+
+- The report said that the models may know PHerc0814. Reader V3's training file names the very sheet that was measured, and the README and the
+  report now say so.
+
 ## December 26, 2026
 
 The measurements, the tables in `results/` and the pictures attached to the release are the ones of the first release.

@@ -1,0 +1,28 @@
+{
+ "source": "the organisers' catalogue (metadata.json), sample PHerc0841, the two links between its scans; this is the newer one (revision 2), fetched December 27, 2026",
+ "moving_volume": "20260319124803 (2.403 um)",
+ "fixed_volume": "20250821151531 (9.366 um)",
+ "coordinate_order": "x, y, z",
+ "revision": 2,
+ "created": "2026-11-16T07:21:55+00:00",
+ "transformation_matrix": [
+  [
+   0.2564503688930449,
+   0.0006685990678818032,
+   9.603563807151355e-05,
+   -79.3086543562128
+  ],
+  [
+   -0.0006163676945665671,
+   0.256465129515963,
+   -0.00014845325225652795,
+   -62.667265760125815
+  ],
+  [
+   0.00024803106210993797,
+   0.0001795269707098035,
+   0.25656445460252536,
+   12784.432032701896
+  ]
+ ]
+}
